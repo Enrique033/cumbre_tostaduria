@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Sitemap de la demo. Las URLs son relativas a la raíz del despliegue;
+  al publicar en un dominio real, reemplaza "/" por la URL absoluta.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>/tienda</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>/nosotros</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/ayuda</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/sistema-de-diseno</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>

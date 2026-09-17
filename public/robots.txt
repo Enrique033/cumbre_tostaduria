@@ -1,0 +1,11 @@
+# CUMBRE · Tostaduría (demo)
+# Se permite indexar el catálogo de demostración.
+
+User-agent: *
+Allow: /
+
+# Flujo de compra simulado: no aporta nada a los buscadores.
+Disallow: /checkout
+Disallow: /checkout/confirmacion/
+
+Sitemap: /sitemap.xml

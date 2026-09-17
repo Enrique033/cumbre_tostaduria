@@ -1,0 +1,194 @@
+/* =========================================================
+   CUMBRE · Utilidades
+   Animaciones y helpers personalizados
+   ========================================================= */
+
+@layer utilities {
+  /* ---------------------------------------------------------
+     Animaciones
+     --------------------------------------------------------- */
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 1.4s infinite;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in var(--ease-base) both;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scale-in var(--ease-base) both;
+  }
+
+  @keyframes slide-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right var(--ease-slow) both;
+  }
+
+  @keyframes slide-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left var(--ease-slow) both;
+  }
+
+  @keyframes slide-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-bottom {
+    animation: slide-in-bottom var(--ease-slow) both;
+  }
+
+  /* ---------------------------------------------------------
+     Helpers
+     --------------------------------------------------------- */
+
+  /* Oculta la scrollbar manteniendo el scroll.
+     Usado por carruseles y rails horizontales. */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Contenedor de texto largo cómodo de leer */
+  .prose-readable {
+    max-width: 68ch;
+  }
+
+  /* Conserva saltos de línea en descripciones largas */
+  .whitespace-preserve {
+    white-space: pre-line;
+  }
+
+  /* — Display editorial — */
+  .text-display-xl { font-size: var(--text-display-xl); line-height: var(--leading-display); letter-spacing: -0.02em; }
+  .text-display-lg { font-size: var(--text-display-lg); line-height: var(--leading-display); letter-spacing: -0.02em; }
+  .text-display-md { font-size: var(--text-display-md); line-height: 1.1; letter-spacing: -0.015em; }
+  .font-display { font-family: var(--font-display); }
+
+  /* — Tarjetas premium — */
+  .card-lift {
+    transition: transform var(--ease-slow), box-shadow var(--ease-slow), border-color var(--ease-base);
+  }
+  .card-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in srgb, var(--color-gold) 55%, var(--color-border));
+  }
+
+  /* — Imagen con zoom suave — */
+  .img-zoom img { transition: transform var(--ease-slow); }
+  .img-zoom:hover img { transform: scale(1.05); }
+
+  /* — Hero: grano / textura sutil con CSS puro — */
+  .hero-grain::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(28, 26, 23, 0.09) 1px, transparent 1px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(to bottom, black 30%, transparent 85%);
+    opacity: 0.5;
+  }
+  .hero-ring {
+    background: radial-gradient(circle at 30% 20%, rgba(201,162,75,0.22), transparent 55%),
+      radial-gradient(circle at 78% 68%, rgba(192,86,33,0.16), transparent 58%);
+  }
+
+  /* — Marquee editorial — */
+  @keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .animate-marquee { animation: marquee-x 28s linear infinite; }
+
+  /* — Reveal on scroll — */
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .reveal-1 { animation-delay: 0.05s; }
+  .reveal-2 { animation-delay: 0.14s; }
+  .reveal-3 { animation-delay: 0.22s; }
+
+  /* — Carruseles — */
+  @keyframes carousel-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .animate-carousel-progress {
+    animation: carousel-progress var(--carousel-interval, 6s) linear forwards;
+    transform-origin: left;
+  }
+
+  /* Respeto por usuarios que prefieren menos movimiento */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-carousel-progress,
+    .reveal,
+    .reveal-1,
+    .reveal-2,
+    .reveal-3 {
+      animation: none;
+    }
+    .card-lift:hover {
+      transform: none;
+    }
+    .img-zoom:hover img {
+      transform: none;
+    }
+  }
+}
