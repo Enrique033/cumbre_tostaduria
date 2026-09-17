@@ -1,6 +1,5 @@
 import type { Address, OrderRecord, PaymentMethod, StoredUser, SubscriptionRecord } from '../types/auth';
 
-/** Claves de almacenamiento para sesión, usuarios y datos de cuenta. */
 export const sessionKeys = {
   session: 'cumbre.session.userId',
   users: 'cumbre.users',
@@ -8,12 +7,10 @@ export const sessionKeys = {
     `cumbre.account.${userId}.${kind}`,
 } as const;
 
-/** Genera un identificador único sencillo con prefijo. */
 export function uid(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Lee y parsea JSON de localStorage de forma segura. */
 export function readJSON<T>(key: string): T | null {
   try {
     const raw = localStorage.getItem(key);
@@ -23,32 +20,25 @@ export function readJSON<T>(key: string): T | null {
   }
 }
 
-/** Escribe JSON en localStorage de forma segura. */
 export function writeJSON(key: string, value: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    // Almacenamiento lleno o no disponible: se ignora silenciosamente.
+
   }
 }
 
-/* ------------------------------ Hash ------------------------------ */
-
-/** Genera un salt aleatorio hexadecimal de 128 bits. */
 export function randomSalt(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-/** Hash SHA-256 de `salt:password` (vía Web Crypto). */
 export async function hashPassword(password: string, salt: string): Promise<string> {
   const data = new TextEncoder().encode(`${salt}:${password}`);
   const digest = await crypto.subtle.digest('SHA-256', data);
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
-
-/* ---------------------------- Usuarios ---------------------------- */
 
 export function listUsers(): StoredUser[] {
   return readJSON<StoredUser[]>(sessionKeys.users) ?? [];
@@ -69,7 +59,6 @@ export function saveUser(user: StoredUser): void {
   writeJSON(sessionKeys.users, users);
 }
 
-/** Actualiza campos parciales de un usuario y devuelve el resultado. */
 export function updateUser(id: string, patch: Partial<StoredUser>): StoredUser | undefined {
   const users = listUsers();
   const index = users.findIndex((u) => u.id === id);
@@ -80,8 +69,6 @@ export function updateUser(id: string, patch: Partial<StoredUser>): StoredUser |
   writeJSON(sessionKeys.users, users);
   return next;
 }
-
-/* ----------------------------- Sesión ----------------------------- */
 
 export function getSessionUserId(): string | null {
   return readJSON<string>(sessionKeys.session);
@@ -95,11 +82,9 @@ export function clearSession(): void {
   try {
     localStorage.removeItem(sessionKeys.session);
   } catch {
-    // Sin almacenamiento: la sesión simplemente no persiste.
+
   }
 }
-
-/* ------------------------ Datos de cuenta ------------------------- */
 
 export function listAddresses(userId: string): Address[] {
   return readJSON<Address[]>(sessionKeys.account(userId, 'addresses')) ?? [];
@@ -125,8 +110,6 @@ export function writeOrders(userId: string, orders: OrderRecord[]): void {
   writeJSON(sessionKeys.account(userId, 'orders'), orders);
 }
 
-/* ------------------------ Suscripción ------------------------- */
-
 export function readSubscription(userId: string): SubscriptionRecord | null {
   return readJSON<SubscriptionRecord>(sessionKeys.account(userId, 'subscription'));
 }
@@ -140,6 +123,6 @@ export function writeSubscription(userId: string, value: SubscriptionRecord | nu
       localStorage.setItem(key, JSON.stringify(value));
     }
   } catch {
-    // Almacenamiento lleno o no disponible: se ignora silenciosamente.
+
   }
 }

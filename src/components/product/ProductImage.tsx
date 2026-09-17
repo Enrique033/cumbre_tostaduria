@@ -4,19 +4,19 @@ import { Image } from '@/components/ui/Image';
 import type { ProductImage as ProductImageType } from '@/types/product';
 
 interface ProductImageProps {
-  /** Al menos una imagen. La primera es la principal; la segunda (si existe) se usa al hover. */
+   
   images: ProductImageType[];
-  /** Texto alternativo por defecto si la imagen no lo trae. */
+   
   fallbackAlt: string;
-  /** Aplica el swap al hover. Desactivar en mobile o en cards grandes. */
+   
   enableHoverSwap?: boolean;
-  /** Carga inmediata (above the fold). */
+   
   priority?: boolean;
-  /** Clases del contenedor (por ejemplo, para forzar aspect ratio). */
+   
   className?: string;
-  /** Clases de la <img>. */
+   
   imgClassName?: string;
-  /** Sizes para responsive loading. */
+   
   sizes?: string;
 }
 
@@ -45,7 +45,7 @@ export function ProductImage({
 
   return (
     <div className={cn('relative h-full w-full overflow-hidden', className)}>
-      {/* Placeholder mientras carga */}
+      
       {!loaded && (
         <span
           aria-hidden="true"
@@ -69,7 +69,6 @@ export function ProductImage({
         )}
       />
 
-      {/* Segunda imagen (hover) */}
       {enableHoverSwap && secondary && (
         <Image
           src={secondary.src}

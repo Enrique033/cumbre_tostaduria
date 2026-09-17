@@ -24,7 +24,7 @@ function isDismissed(): boolean {
 }
 
 export function AnnouncementBar() {
-  // Render inicial: invisible hasta comprobar localStorage (evita parpadeo)
+
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function AnnouncementBar() {
     try {
       localStorage.setItem(STORAGE_KEY, String(Date.now()));
     } catch {
-      /* ignorar */
+       
     }
   };
 

@@ -1,10 +1,6 @@
 import { Landmark } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-/**
- * Marcas de métodos de pago con sus colores aproximados de marca.
- * SVG/texto inline para no añadir dependencias ni red externa.
- */
 export type PaymentBrand = 'visa' | 'mastercard' | 'amex' | 'yape' | 'transferencia';
 
 const LABELS: Record<PaymentBrand, string> = {
@@ -44,7 +40,7 @@ export function PaymentBrandMark({
           viewBox="0 0 32 20"
           className={cn('h-4 w-auto', className)}
         >
-          {/* Rojo y naranja oficiales; lente central en el naranja de transición */}
+          
           <circle cx="12" cy="10" r="8" fill="#EB001B" />
           <circle cx="20" cy="10" r="8" fill="#F79E1B" />
           <path d="M16 3.07a8 8 0 0 1 0 13.86 8 8 0 0 1 0-13.86Z" fill="#FF5F00" />
@@ -102,7 +98,6 @@ const DEFAULT_BRANDS: PaymentBrand[] = [
   'yape',
 ];
 
-/** Insignias blancas tipo "tarjeta aceptada", como en tiendas reales. */
 export function PaymentBrandBadges({
   brands = DEFAULT_BRANDS,
   className,

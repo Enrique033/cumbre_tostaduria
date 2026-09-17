@@ -16,7 +16,7 @@ import type { CartLine, CartTotals } from '@/types/cart';
 interface CartContextValue {
   lines: CartLine[];
   totals: CartTotals;
-  /** Añade una línea. Si ya existe (mismo productId + variantId), incrementa cantidad. */
+   
   add: (line: Omit<CartLine, 'priceAtAdd'>, price: number) => void;
   remove: (productId: string, variantId: string) => void;
   updateQuantity: (productId: string, variantId: string, quantity: number) => void;
@@ -26,14 +26,12 @@ interface CartContextValue {
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  // Hidrata desde localStorage en el primer render.
-  // Si no hay nada guardado, usa el estado inicial.
+
   const [state, dispatch] = useReducer(cartReducer, initialCartState, (init) => {
     const stored = loadCart();
     return stored ?? init;
   });
 
-  // Persiste en cada cambio.
   useEffect(() => {
     saveCart(state.lines);
   }, [state.lines]);

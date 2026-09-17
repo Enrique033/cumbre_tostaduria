@@ -11,9 +11,9 @@ export interface InputProps
   label?: string;
   hint?: string;
   error?: string;
-  /** Icono a la izquierda del campo. */
+   
   leadingIcon?: ReactNode;
-  /** Slot a la derecha (por ejemplo, un botón "Mostrar"). */
+   
   trailingSlot?: ReactNode;
   fullWidth?: boolean;
 }

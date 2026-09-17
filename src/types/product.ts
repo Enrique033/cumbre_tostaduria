@@ -36,13 +36,13 @@ export interface Origin {
 export interface ProductVariant {
   id: string;
   label: string;
-  /** Peso en gramos. Solo en café. */
+   
   weight?: 250 | 500 | 1000;
-  /** Tipo de molienda. Solo en café. */
+   
   grind?: Grind;
-  /** Precio en céntimos de sol. Entero, nunca float. */
+   
   price: number;
-  /** Precio anterior en céntimos. Solo si hay oferta. */
+   
   compareAtPrice?: number;
   stock: number;
   sku: string;
@@ -71,9 +71,9 @@ export interface Product {
   badges: BadgeType[];
   variants: ProductVariant[];
   specifications: Specification[];
-  /** ISO date del último tueste. Solo en café. */
+   
   roastedAt?: string;
-  /** ISO date de alta en catálogo. */
+   
   createdAt: string;
 }
 
@@ -92,11 +92,9 @@ export interface Review {
   title?: string;
   body: string;
   createdAt: string;
-  /** Marca internamente que es una reseña ficticia. */
+   
   demo?: boolean;
 }
-
-// Añadir al final de src/types/product.ts
 
 export interface FilterState {
   q: string;

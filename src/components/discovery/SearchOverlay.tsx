@@ -27,17 +27,15 @@ export function SearchOverlay() {
   useFocusTrap({ active: isOpen, containerRef: dialogRef });
   useLockBodyScroll(isOpen);
 
-  // Reset al abrir/cerrar
   useEffect(() => {
     if (isOpen) {
       setQuery('');
-      // Foco diferido: garantiza que el DOM está montado
+
       const id = window.setTimeout(() => inputRef.current?.focus(), 50);
       return () => window.clearTimeout(id);
     }
   }, [isOpen]);
 
-  // ESC cierra
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -47,8 +45,6 @@ export function SearchOverlay() {
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen, close]);
 
-  // Resultados agrupados por categoría.
-  // Se calculan sobre el texto "debounced" para no filtrar en cada tecla.
   const debouncedQuery = useDebouncedValue(query, 200);
 
   const grouped = useMemo(() => {
@@ -119,7 +115,6 @@ export function SearchOverlay() {
           Buscar productos
         </h2>
 
-        {/* Input */}
         <form onSubmit={handleSubmit} className="flex items-center gap-2 border-b border-border px-4 py-3">
           <Search size={18} aria-hidden="true" className="shrink-0 text-muted" />
 
@@ -147,9 +142,8 @@ export function SearchOverlay() {
           </button>
         </form>
 
-        {/* Body */}
         <div className="flex-1 overflow-y-auto px-4 py-4">
-          {/* Sin query: sugerencias */}
+          
           {!grouped && (
             <div>
               <p className="mb-3 font-sans text-caption uppercase tracking-wide text-muted">
@@ -170,7 +164,6 @@ export function SearchOverlay() {
             </div>
           )}
 
-          {/* Con query y sin resultados */}
           {grouped && grouped.total === 0 && (
             <div className="py-8 text-center">
               <p className="font-sans text-body text-text">
@@ -182,7 +175,6 @@ export function SearchOverlay() {
             </div>
           )}
 
-          {/* Con query y resultados */}
           {grouped && grouped.total > 0 && (
             <div className="space-y-6">
               {grouped.groups.map(({ categoryId, items }) => {
@@ -234,8 +226,6 @@ export function SearchOverlay() {
     </div>
   );
 }
-
-/* ---------- Fila de resultado ---------- */
 
 function SearchResultRow({
   product,

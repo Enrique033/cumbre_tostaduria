@@ -1,9 +1,5 @@
 import { useEffect } from 'react';
 
-/**
- * Aplica metadata (title + description) al documento.
- * SPA simple: no requiere dependencias externas.
- */
 export function useDocumentMeta(meta: { title: string; description?: string }): void {
   useEffect(() => {
     const suffix = ' | CUMBRE';

@@ -2,7 +2,6 @@ import { useId } from 'react';
 
 export type SocialBrand = 'instagram' | 'facebook' | 'tiktok';
 
-/** Iconos decorativos: el enlace contenedor proporciona el nombre accesible. */
 export function SocialBrandIcon({ brand }: { brand: SocialBrand }) {
   const gradientId = useId();
 

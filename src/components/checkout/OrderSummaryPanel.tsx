@@ -15,7 +15,7 @@ export function OrderSummaryPanel() {
 
   return (
     <div className="rounded-md border border-border bg-surface">
-      {/* Cabecera (clickable en mobile) */}
+      
       <button
         type="button"
         onClick={() => setOpenMobile((v) => !v)}
@@ -49,7 +49,6 @@ export function OrderSummaryPanel() {
         </span>
       </button>
 
-      {/* Cuerpo */}
       <div
         id="order-summary-body"
         className={cn(
@@ -149,8 +148,6 @@ export function OrderSummaryPanel() {
     </div>
   );
 }
-
-/* ---------- Helper local ---------- */
 
 interface RowProps {
   label: string;

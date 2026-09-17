@@ -1,8 +1,7 @@
 import type { Review } from '@/types/product';
 
-/** Reseñas ficticias del universo demo de CUMBRE. */
 export const reviews: Review[] = [
-  // — Producto 1: Cajamarca · La Esperanza —
+
   {
     id: 'rev-001-01',
     productId: 'cum-001',
@@ -41,7 +40,6 @@ export const reviews: Review[] = [
     demo: true,
   },
 
-  // — Producto 2: Cusco · La Convención —
   {
     id: 'rev-002-01',
     productId: 'cum-002',
@@ -61,7 +59,6 @@ export const reviews: Review[] = [
     demo: true,
   },
 
-  // — Producto 4: Blend Casa Cumbre —
   {
     id: 'rev-004-01',
     productId: 'cum-004',
@@ -81,7 +78,6 @@ export const reviews: Review[] = [
     demo: true,
   },
 
-  // — Producto 8: Dripper V60 —
   {
     id: 'rev-008-01',
     productId: 'cum-008',
@@ -101,7 +97,6 @@ export const reviews: Review[] = [
     demo: true,
   },
 
-  // — Producto 9: Molinillo —
   {
     id: 'rev-009-01',
     productId: 'cum-009',
@@ -112,7 +107,6 @@ export const reviews: Review[] = [
     demo: true,
   },
 
-  // — Producto 12: Kit Inicio V60 —
   {
     id: 'rev-012-01',
     productId: 'cum-012',

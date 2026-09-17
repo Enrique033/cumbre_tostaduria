@@ -1,20 +1,14 @@
 export interface FlyToCartOptions {
-  /** Rectángulo del elemento origen (imagen de la tarjeta). */
+   
   sourceRect: DOMRect;
-  /** URL de la imagen que vuela. */
+   
   imageUrl: string;
-  /** Destino; por defecto el botón con `[data-cart-anchor]`. */
+   
   target?: HTMLElement | null;
-  /** Duración en ms. */
+   
   duration?: number;
 }
 
-/**
- * Anima una imagen volando desde la tarjeta hasta el icono del carrito con
- * una trayectoria curva (arco parabólico) usando la Web Animations API.
- * Al llegar, hace rebotar el icono y "pop" al badge del contador.
- * Se desactiva automáticamente con `prefers-reduced-motion`.
- */
 export function flyToCart({
   sourceRect,
   imageUrl,
@@ -23,7 +17,7 @@ export function flyToCart({
 }: FlyToCartOptions): void {
   if (typeof document === 'undefined') return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // La compra debe funcionar también en navegadores sin Web Animations API.
+
   if (typeof Element.prototype.animate !== 'function') return;
 
   const cartButton = target ?? document.querySelector<HTMLElement>('[data-cart-anchor]');
@@ -49,7 +43,7 @@ export function flyToCart({
   const bounce = () => {
     ghost.remove();
     cartButton.classList.remove('cart-bounce');
-    void cartButton.offsetWidth; // reinicia la animación
+    void cartButton.offsetWidth;
     cartButton.classList.add('cart-bounce');
     const badge = cartButton.querySelector<HTMLElement>('[data-cart-badge]');
     if (badge) {
@@ -83,13 +77,12 @@ export function flyToCart({
 
   animation.onfinish = bounce;
   animation.oncancel = () => ghost.remove();
-  // Red de seguridad por si la pestaña pierde el foco.
+
   window.setTimeout(() => {
     if (ghost.isConnected) bounce();
   }, duration + 120);
 }
 
-/** Busca la imagen dentro de un elemento contenedor para el vuelo. */
 export function findFlyImage(container: HTMLElement | null): string | null {
   return container?.querySelector('img')?.src ?? null;
 }

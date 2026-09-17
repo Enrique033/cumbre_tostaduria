@@ -10,7 +10,6 @@ interface ProductGalleryProps {
   className?: string;
 }
 
-/** Umbral de arrastre (px) para considerar un swipe. */
 const SWIPE_THRESHOLD = 48;
 
 function prefersReducedMotion(): boolean {
@@ -21,14 +20,6 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-/**
- * Galería-carrusel del producto:
- * · Track deslizante con transición suave (sin saltos).
- * · Flechas prev/next con loop infinito.
- * · Swipe táctil con arrastre en vivo.
- * · Teclado (flechas) y thumbnails sincronizados.
- * · Zoom al hover en la imagen activa.
- */
 export function ProductGallery({ product, className }: ProductGalleryProps) {
   const images = product.images;
   const count = images.length;
@@ -52,7 +43,6 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
   const next = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
   const prev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
 
-  // Mantiene el thumbnail activo visible mientras navegas.
   useEffect(() => {
     thumbRefs.current[activeIndex]?.scrollIntoView({
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -74,8 +64,6 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
     setOrigin({ x, y });
   };
 
-  /* ---------- Swipe con pointer events ---------- */
-
   const onPointerDown = (e: React.PointerEvent) => {
     if (count <= 1 || e.pointerType === 'mouse') return;
     pointerState.current = { id: e.pointerId, startX: e.clientX, captured: false };
@@ -90,7 +78,7 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
       try {
         e.currentTarget.setPointerCapture(st.id);
       } catch {
-        /* noop */
+         
       }
     }
     if (st.captured) setDrag(dx);
@@ -128,7 +116,7 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
 
   return (
     <div className={cn('flex flex-col gap-4 lg:flex-row-reverse lg:gap-3', className)}>
-      {/* Carrusel principal */}
+      
       <div
         ref={containerRef}
         role='group'
@@ -172,13 +160,11 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
             ))}
           </div>
 
-          {/* Badges flotantes */}
           <ProductBadges
             product={product}
             className='pointer-events-none absolute left-3 top-3 z-10'
           />
 
-          {/* Flechas */}
           {count > 1 && (
             <>
               <button
@@ -200,7 +186,6 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
             </>
           )}
 
-          {/* Contador */}
           {count > 1 && (
             <span
               aria-hidden='true'
@@ -211,7 +196,6 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
           )}
         </div>
 
-        {/* Dots (móvil) */}
         {count > 1 && (
           <div className='mt-3 flex justify-center gap-1.5 lg:hidden' role='presentation'>
             {images.map((img, idx) => (
@@ -230,13 +214,11 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
           </div>
         )}
 
-        {/* Estado para lectores de pantalla */}
         <p aria-live='polite' className='sr-only'>
           {`Imagen ${activeIndex + 1} de ${count}: ${active.alt || product.name}`}
         </p>
       </div>
 
-      {/* Thumbnails (desktop: vertical · mobile: horizontal scroll) */}
       {images.length > 1 && (
         <ul
           className={cn(
@@ -276,8 +258,6 @@ export function ProductGallery({ product, className }: ProductGalleryProps) {
     </div>
   );
 }
-
-/* ---------- Thumbnail con manejo de carga ---------- */
 
 function Thumbnail({ src, alt }: { src: string; alt: string }) {
   const [loaded, setLoaded] = useState(false);

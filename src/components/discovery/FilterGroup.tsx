@@ -6,16 +6,11 @@ interface FilterGroupProps {
   title: string;
   children: ReactNode;
   defaultOpen?: boolean;
-  /** Contador opcional para mostrar junto al título (ej. "2"). */
+   
   count?: number;
   className?: string;
 }
 
-/**
- * Grupo colapsable del panel de filtros con el diseño de la web:
- * botón propio (no <details> nativo), chevron animado y apertura
- * con transición de altura.
- */
 export function FilterGroup({
   title,
   children,

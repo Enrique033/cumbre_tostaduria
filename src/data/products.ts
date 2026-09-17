@@ -1,6 +1,5 @@
 import type { Product } from '@/types/product';
 
-/** Devuelve ISO date de hace N días. */
 function daysAgo(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() - n);
@@ -8,9 +7,7 @@ function daysAgo(n: number): string {
 }
 
 export const products: Product[] = [
-  // ─────────────────────────────────────────────
-  // 1 · Cajamarca · Finca La Esperanza
-  // ─────────────────────────────────────────────
+
   {
     id: 'cum-001',
     slug: 'cajamarca-finca-la-esperanza',
@@ -76,9 +73,6 @@ export const products: Product[] = [
     createdAt: '2026-08-15',
   },
 
-  // ─────────────────────────────────────────────
-  // 2 · Cusco · Valle de La Convención
-  // ─────────────────────────────────────────────
   {
     id: 'cum-002',
     slug: 'cusco-valle-la-convencion',
@@ -140,9 +134,6 @@ export const products: Product[] = [
     createdAt: '2026-06-10',
   },
 
-  // ─────────────────────────────────────────────
-  // 3 · Amazonas · Rodríguez de Mendoza
-  // ─────────────────────────────────────────────
   {
     id: 'cum-003',
     slug: 'amazonas-rodriguez-de-mendoza',
@@ -201,9 +192,6 @@ export const products: Product[] = [
     createdAt: '2026-07-05',
   },
 
-  // ─────────────────────────────────────────────
-  // 4 · Blend Casa Cumbre
-  // ─────────────────────────────────────────────
   {
     id: 'cum-004',
     slug: 'blend-casa-cumbre',
@@ -255,9 +243,6 @@ export const products: Product[] = [
     createdAt: '2025-11-01',
   },
 
-  // ─────────────────────────────────────────────
-  // 5 · San Martín · Lote Anaeróbico (AGOTADO)
-  // ─────────────────────────────────────────────
   {
     id: 'cum-005',
     slug: 'san-martin-lote-anaerobico',
@@ -313,9 +298,6 @@ export const products: Product[] = [
     createdAt: '2026-08-25',
   },
 
-  // ─────────────────────────────────────────────
-  // 6 · Junín · Chanchamayo (OFERTA · Lote de la semana)
-  // ─────────────────────────────────────────────
   {
     id: 'cum-006',
     slug: 'junin-chanchamayo',
@@ -373,9 +355,6 @@ export const products: Product[] = [
     createdAt: '2025-12-01',
   },
 
-  // ─────────────────────────────────────────────
-  // 7 · Prensa francesa Cumbre 600 ml
-  // ─────────────────────────────────────────────
   {
     id: 'cum-007',
     slug: 'prensa-francesa-cumbre-600',
@@ -418,9 +397,6 @@ export const products: Product[] = [
     createdAt: '2026-03-20',
   },
 
-  // ─────────────────────────────────────────────
-  // 8 · Dripper V60 cerámica 02
-  // ─────────────────────────────────────────────
   {
     id: 'cum-008',
     slug: 'dripper-v60-ceramica-02',
@@ -464,9 +440,6 @@ export const products: Product[] = [
     createdAt: '2026-04-10',
   },
 
-  // ─────────────────────────────────────────────
-  // 9 · Molinillo manual de muelas cónicas
-  // ─────────────────────────────────────────────
   {
     id: 'cum-009',
     slug: 'molinillo-manual-muelas-conicas',
@@ -509,9 +482,6 @@ export const products: Product[] = [
     createdAt: '2026-05-02',
   },
 
-  // ─────────────────────────────────────────────
-  // 10 · Balanza de precisión 0,1 g
-  // ─────────────────────────────────────────────
   {
     id: 'cum-010',
     slug: 'balanza-precision-01g',
@@ -554,9 +524,6 @@ export const products: Product[] = [
     createdAt: '2026-04-22',
   },
 
-  // ─────────────────────────────────────────────
-  // 11 · Tazas de cata 180 ml (par)
-  // ─────────────────────────────────────────────
   {
     id: 'cum-011',
     slug: 'tazas-de-cata-180',
@@ -600,9 +567,6 @@ export const products: Product[] = [
     createdAt: '2026-08-01',
   },
 
-  // ─────────────────────────────────────────────
-  // 12 · Kit Inicio V60
-  // ─────────────────────────────────────────────
   {
     id: 'cum-012',
     slug: 'kit-inicio-v60',
@@ -645,9 +609,6 @@ export const products: Product[] = [
     createdAt: '2026-07-20',
   },
 
-  // ─────────────────────────────────────────────
-  // 13 · Kit Finca · Café + Tazas
-  // ─────────────────────────────────────────────
   {
     id: 'cum-013',
     slug: 'kit-finca-cafe-tazas',
@@ -688,7 +649,6 @@ export const products: Product[] = [
     createdAt: '2026-08-10',
   },
 
-  // 14 · Huánuco Honey
   {
     id: 'cum-014',
     slug: 'huanuco-tingo-maria-honey',
@@ -723,7 +683,6 @@ export const products: Product[] = [
     createdAt: '2026-08-18',
   },
 
-  // 15 · Puno Natural
   {
     id: 'cum-015',
     slug: 'puno-sandia-typica-natural',
@@ -758,7 +717,6 @@ export const products: Product[] = [
     createdAt: '2026-08-20',
   },
 
-  // 16 · Piura Huancabamba
   {
     id: 'cum-016',
     slug: 'piura-huancabamba-caturra',
@@ -789,7 +747,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(2), createdAt: '2026-05-18',
   },
 
-  // 17 · Pasco Villa Rica Honey
   {
     id: 'cum-017',
     slug: 'pasco-villa-rica-honey',
@@ -819,7 +776,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(5), createdAt: '2026-06-22',
   },
 
-  // 18 · Cajamarca Reserva Natural
   {
     id: 'cum-018',
     slug: 'cajamarca-jaen-reserva-natural',
@@ -848,7 +804,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(1), createdAt: '2026-08-28',
   },
 
-  // 19 · Cusco Espresso Oscuro
   {
     id: 'cum-019',
     slug: 'cusco-quillabamba-espresso',
@@ -874,7 +829,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(6), createdAt: '2026-02-14',
   },
 
-  // 20 · Descafeinado
   {
     id: 'cum-020',
     slug: 'amazonas-descafeinado-suizo',
@@ -900,7 +854,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(7), createdAt: '2026-07-30',
   },
 
-  // 21 · San Martín Honey (nuevo café)
   {
     id: 'cum-021',
     slug: 'san-martin-moyobamba-honey',
@@ -925,7 +878,6 @@ export const products: Product[] = [
     roastedAt: daysAgo(4), createdAt: '2026-08-24',
   },
 
-  // 22 · Chemex 6 tazas
   {
     id: 'cum-022',
     slug: 'chemex-clasica-6-tazas',
@@ -946,7 +898,6 @@ export const products: Product[] = [
     createdAt: '2026-05-25',
   },
 
-  // 23 · AeroPress
   {
     id: 'cum-023',
     slug: 'aeropress-original',
@@ -967,7 +918,6 @@ export const products: Product[] = [
     createdAt: '2026-03-12',
   },
 
-  // 24 · Moka 6 tazas
   {
     id: 'cum-024',
     slug: 'moka-italiana-6-tazas',
@@ -988,7 +938,6 @@ export const products: Product[] = [
     createdAt: '2026-01-28',
   },
 
-  // 25 · Molino eléctrico
   {
     id: 'cum-025',
     slug: 'molino-electrico-conico',
@@ -1009,7 +958,6 @@ export const products: Product[] = [
     createdAt: '2026-08-12',
   },
 
-  // 26 · Jarra servidor
   {
     id: 'cum-026',
     slug: 'jarra-servidor-600ml',
@@ -1030,7 +978,6 @@ export const products: Product[] = [
     createdAt: '2026-04-05',
   },
 
-  // 27 · Filtros V60
   {
     id: 'cum-027',
     slug: 'filtros-v60-02-x100',
@@ -1054,7 +1001,6 @@ export const products: Product[] = [
     createdAt: '2025-12-20',
   },
 
-  // 28 · Tetera ganso
   {
     id: 'cum-028',
     slug: 'tetera-cuello-ganso-900',
@@ -1075,7 +1021,6 @@ export const products: Product[] = [
     createdAt: '2026-06-08',
   },
 
-  // 29 · Kit Espresso
   {
     id: 'cum-029',
     slug: 'kit-espresso-en-casa',
@@ -1096,7 +1041,6 @@ export const products: Product[] = [
     createdAt: '2026-08-15',
   },
 
-  // 30 · Kit Prensa
   {
     id: 'cum-030',
     slug: 'kit-prensa-perfecta',
@@ -1117,7 +1061,6 @@ export const products: Product[] = [
     createdAt: '2026-07-10',
   },
 
-  // 31 · Kit Cata 4 orígenes
   {
     id: 'cum-031',
     slug: 'kit-cata-4-origenes',
@@ -1139,7 +1082,6 @@ export const products: Product[] = [
     createdAt: '2026-08-30',
   },
 
-  // 32 · Suscripción 3 meses
   {
     id: 'cum-032',
     slug: 'suscripcion-descubrimiento-3-meses',
@@ -1160,10 +1102,6 @@ export const products: Product[] = [
     createdAt: '2026-09-01',
   },
 ];
-
-/* ─────────────────────────────────────────────
-   Helpers
-   ───────────────────────────────────────────── */
 
 export function findProduct(id: string): Product | undefined {
   return products.find((p) => p.id === id);

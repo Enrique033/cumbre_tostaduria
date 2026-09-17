@@ -1,4 +1,3 @@
-/** Perfil mínimo que entrega Google tras validar la credencial. */
 export interface GoogleProfile {
   email: string;
   name: string;
@@ -22,14 +21,12 @@ declare global {
 
 const clientId = (import.meta.env as { VITE_GOOGLE_CLIENT_ID?: string }).VITE_GOOGLE_CLIENT_ID;
 
-/** Indica si hay un client ID real de Google configurado. */
 export function isGoogleConfigured(): boolean {
   return typeof clientId === 'string' && clientId.length > 10;
 }
 
 let handler: ((profile: GoogleProfile) => void) | null = null;
 
-/** Registra el receptor del perfil de Google. Devuelve la función de limpieza. */
 export function subscribeGoogleCredential(
   callback: (profile: GoogleProfile) => void,
 ): () => void {
@@ -83,10 +80,6 @@ function decodeJwtPayload(token: string): GoogleProfile {
   };
 }
 
-/**
- * Lanza el flujo de Google: real con GIS si hay client ID; si no, un modo
- * demo que entrega un perfil de ejemplo para poder probar toda la app.
- */
 export async function requestGoogleSignIn(): Promise<void> {
   if (!isGoogleConfigured()) {
     await new Promise((resolve) => setTimeout(resolve, 500));

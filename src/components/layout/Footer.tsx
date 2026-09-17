@@ -45,10 +45,10 @@ export function Footer() {
           </Link>
         </div>
       </div>
-      {/* Cuerpo principal */}
+      
       <div className="mx-auto max-w-6xl px-5 py-10 lg:py-12">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-10">
-          {/* Columna marca */}
+          
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Link
               to="/"
@@ -97,7 +97,6 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* Tienda */}
           <FooterColumn title="Tienda">
             {categories.map((cat) => (
               <FooterLink key={cat.id} to={`/tienda?categoria=${cat.id}`}>
@@ -107,7 +106,6 @@ export function Footer() {
             <FooterLink to="/tienda">Ver todo</FooterLink>
           </FooterColumn>
 
-          {/* Ayuda */}
           <FooterColumn title="Ayuda">
             {HELP_LINKS.map((link) => (
               <FooterLink key={link.label} to={link.to}>
@@ -116,7 +114,6 @@ export function Footer() {
             ))}
           </FooterColumn>
 
-          {/* Marca */}
           <FooterColumn title="Marca">
             {BRAND_LINKS.map((link) => (
               <FooterLink key={link.label} to={link.to}>
@@ -126,7 +123,6 @@ export function Footer() {
           </FooterColumn>
         </div>
 
-        {/* Métodos de pago */}
         <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="mb-3 font-sans text-caption font-medium uppercase tracking-[0.15em] text-muted">
@@ -141,7 +137,6 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Franja inferior */}
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-sans text-caption text-muted">
@@ -171,8 +166,6 @@ export function Footer() {
     </footer>
   );
 }
-
-/* ---------- Subcomponentes locales ---------- */
 
 interface FooterColumnProps {
   title: string;

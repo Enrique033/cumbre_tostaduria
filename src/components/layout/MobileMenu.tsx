@@ -29,7 +29,6 @@ export function MobileMenu() {
   const { user, logout } = useAuth();
   const isOpen = openLayer === 'mobileMenu';
 
-  // Referencias para cerrar el menú al pulsar cualquier enlace
   const handleNavigate = () => close();
 
   return (
@@ -41,7 +40,7 @@ export function MobileMenu() {
       width="wide"
     >
       <div className="flex h-full flex-col">
-        {/* Header */}
+        
         <header className="flex items-center justify-between border-b border-border px-5 py-4">
           <Link
             to="/"
@@ -52,7 +51,6 @@ export function MobileMenu() {
           </Link>
         </header>
 
-        {/* Contenido scrollable */}
         <nav aria-label="Menú principal" className="flex-1 overflow-y-auto">
           <div className="space-y-3 border-b border-border bg-surface px-5 py-4">
             {user ? (
@@ -70,7 +68,7 @@ export function MobileMenu() {
               </button>
             )}
           </div>
-          {/* Navegación primaria */}
+          
           <ul className="px-5 py-4">
             {NAV_PRIMARY.map((item) => (
               <li key={item.label}>
@@ -93,7 +91,6 @@ export function MobileMenu() {
 
           <Divider />
 
-          {/* Categorías */}
           <div className="px-5 py-5">
             <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
               Explorar
@@ -116,7 +113,6 @@ export function MobileMenu() {
 
           <Divider />
 
-          {/* Regiones */}
           <div className="px-5 py-5">
             <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
               Café por región
@@ -138,7 +134,6 @@ export function MobileMenu() {
 
           <Divider />
 
-          {/* Ayuda rápida */}
           <div className="px-5 py-5">
             <ul className="space-y-1">
               <li>
@@ -165,7 +160,6 @@ export function MobileMenu() {
           </div>
         </nav>
 
-        {/* Footer */}
         <footer className="border-t border-border bg-surface px-5 py-4">
           <p className="font-sans text-caption text-muted">
             hola@cumbre.demo · Lima, Perú

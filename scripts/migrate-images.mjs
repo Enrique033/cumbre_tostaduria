@@ -1,10 +1,3 @@
-// =============================================================
-//  Migración (Node): galerías propias para cum-014..cum-032
-//  Reescribe el array `images` de cada producto con sus fotos
-//  propias (-01/-02/-03) y alts fieles a lo descargado.
-//  Idempotente: ejecutar 2 veces produce el mismo resultado.
-//  Uso: node scripts/migrate-images.mjs
-// =============================================================
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const alts = {

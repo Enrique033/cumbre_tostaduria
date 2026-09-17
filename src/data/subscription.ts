@@ -1,7 +1,7 @@
 export interface SubscriptionPlan {
   id: string;
   name: string;
-  price: number; // céntimos por envío
+  price: number;
   cadence: string;
   includes: string[];
   highlight?: boolean;

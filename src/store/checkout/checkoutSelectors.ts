@@ -4,10 +4,6 @@ import type {
   CheckoutStep,
 } from '@/types/checkout';
 
-/* ─────────────────────────────────────────────
-   Paso actual
-   ───────────────────────────────────────────── */
-
 export function selectStep(state: CheckoutState): CheckoutStep {
   return state.step;
 }
@@ -19,10 +15,6 @@ export function selectIsFirstStep(state: CheckoutState): boolean {
 export function selectIsLastStep(state: CheckoutState): boolean {
   return state.step === 4;
 }
-
-/* ─────────────────────────────────────────────
-   Completitud de pasos
-   ───────────────────────────────────────────── */
 
 export function selectIsCustomerComplete(state: CheckoutState): boolean {
   const c = state.customer;
@@ -53,18 +45,10 @@ export function selectIsReadyToSubmit(state: CheckoutState): boolean {
   );
 }
 
-/* ─────────────────────────────────────────────
-   Costo de envío (según método seleccionado)
-   ───────────────────────────────────────────── */
-
 export function selectShippingCost(state: CheckoutState): number {
   if (!state.shippingMethod) return 0;
   return CONFIG.shippingRates[state.shippingMethod].price;
 }
-
-/* ─────────────────────────────────────────────
-   Errores
-   ───────────────────────────────────────────── */
 
 export function selectHasErrors(state: CheckoutState): boolean {
   return Object.keys(state.errors).length > 0;

@@ -9,15 +9,15 @@ import {
 import type { UILayer } from '@/types/ui';
 
 interface UIContextValue {
-  /** Capa superior abierta, o null si ninguna. */
+   
   openLayer: UILayer;
   openCart: () => void;
   openSearch: () => void;
   openMobileMenu: () => void;
   openWishlist: () => void;
-  /** Abre el modal de inicio de sesión / registro. */
+   
   openAuth: () => void;
-  /** Cierra cualquier capa abierta. */
+   
   close: () => void;
 }
 

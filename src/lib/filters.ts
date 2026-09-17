@@ -6,10 +6,6 @@ import type {
   SortOption,
 } from '@/types/product';
 
-/* ─────────────────────────────────────────────
-   Defaults
-   ───────────────────────────────────────────── */
-
 export const DEFAULT_FILTERS: FilterState = {
   q: '',
   categories: [],
@@ -22,10 +18,6 @@ export const DEFAULT_FILTERS: FilterState = {
   minRating: 0,
   sort: 'relevance',
 };
-
-/* ─────────────────────────────────────────────
-   URL ↔ FilterState
-   ───────────────────────────────────────────── */
 
 const CATEGORY_IDS = ['cafe', 'equipos', 'accesorios', 'kits'] as const;
 const PROCESS_IDS = ['lavado', 'natural', 'honey', 'anaerobico'] as const;
@@ -150,10 +142,6 @@ export function countActiveFilters(filters: FilterState): number {
   return count;
 }
 
-/* ─────────────────────────────────────────────
-   Filtrado
-   ───────────────────────────────────────────── */
-
 function productMatchesQuery(product: Product, query: string): boolean {
   const q = query.toLowerCase().trim();
   if (!q) return true;
@@ -187,7 +175,7 @@ export function filterProducts(
 
     if (filters.regions.length > 0) {
       const region = p.origin?.region;
-      // Los blends tienen región combinada tipo "Cajamarca · Cusco · Amazonas".
+
       const regionMatches = region
         ? filters.regions.some((r) => region.includes(r))
         : false;
@@ -203,7 +191,6 @@ export function filterProducts(
       if (!p.roast || !filters.roasts.includes(p.roast)) return false;
     }
 
-    // Precio y disponibilidad deben coincidir en una misma variante real.
     const matchingVariant = p.variants.some((v) =>
       v.price >= filters.priceMin &&
       v.price <= filters.priceMax &&
@@ -216,10 +203,6 @@ export function filterProducts(
     return true;
   });
 }
-
-/* ─────────────────────────────────────────────
-   Ordenamiento
-   ───────────────────────────────────────────── */
 
 function minPrice(product: Product): number {
   return Math.min(...product.variants.map((v) => v.price));
@@ -252,7 +235,7 @@ export function sortProducts(
 
     case 'relevance':
     default:
-      // Orden estable: destacados primero, luego nuevos, luego el resto.
+
       return out.sort((a, b) => {
         const score = (p: Product) => {
           let s = 0;
@@ -266,10 +249,6 @@ export function sortProducts(
   }
 }
 
-/* ─────────────────────────────────────────────
-   Búsqueda libre (usada por SearchOverlay)
-   ───────────────────────────────────────────── */
-
 export function searchProducts(
   products: Product[],
   query: string,
@@ -279,9 +258,5 @@ export function searchProducts(
     .filter((p) => productMatchesQuery(p, query))
     .sort((a, b) => b.rating - a.rating);
 }
-
-/* ─────────────────────────────────────────────
-   Re-export para componentes
-   ───────────────────────────────────────────── */
 
 export { PROCESS_LABELS, ROAST_LABELS };

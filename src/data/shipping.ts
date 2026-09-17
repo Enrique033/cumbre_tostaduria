@@ -4,7 +4,7 @@ export interface ShippingOption {
   id: ShippingMethod;
   label: string;
   eta: string;
-  price: number; // céntimos
+  price: number;
   description: string;
 }
 

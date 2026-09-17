@@ -1,19 +1,3 @@
-﻿# =============================================================
-#  CUMBRE · Tostaduría — Descarga de imágenes de demostración
-# =============================================================
-#
-#  Descarga las imágenes del catálogo desde Wikimedia Commons
-#  a `public/img/...` y genera `public/img/CREDITS.md` con la
-#  atribución correspondiente (la mayoría son CC BY-SA / CC0).
-#
-#  Uso:
-#    powershell -ExecutionPolicy Bypass -File scripts/fetch-images.ps1
-#    powershell -ExecutionPolicy Bypass -File scripts/fetch-images.ps1 -Width 1200 -Force
-#
-#  Requiere conexión a internet. No borra archivos existentes
-#  que no estén en el mapa.
-# =============================================================
-
 param(
   [int] $Width = 900,
   [switch] $Force
@@ -25,9 +9,8 @@ $UA = 'CumbreTostaduriaDemo/1.0 (demo educativa; contacto hola@cumbre.demo)'
 $root = Split-Path -Parent $PSScriptRoot
 $publicDir = Join-Path $root 'public'
 
-# local = ruta relativa dentro de public/ · title = archivo en Wikimedia Commons
 $map = @(
-  # — Editorial ————————————————————————————————
+
   @{ local = 'img/editorial/hero-desktop.jpg'; title = 'File:Chemex brew at Second Shot Coffee (27735284615).jpg' },
   @{ local = 'img/editorial/hero-mobile.jpg'; title = 'File:Tasty Coffee pourover V60 bloom 2025.jpg' },
   @{ local = 'img/editorial/finca.jpg'; title = 'File:Freshly harvested coffee cherries.jpg' },
@@ -35,7 +18,6 @@ $map = @(
   @{ local = 'img/editorial/cata.jpg'; title = 'File:Coffee Cupping-2.jpg' },
   @{ local = 'og-image.jpg'; title = 'File:Barista prepares espresso at coffee shop.jpg' },
 
-  # — Categorías ————————————————————————————————
   @{ local = 'img/editorial/categorias/cafe.jpg'; title = 'File:Roasted coffee beans in white bowl.png' },
   @{ local = 'img/editorial/categorias/equipos.jpg'; title = 'File:Chemex coffeemaker with filter.jpg' },
   @{ local = 'img/editorial/categorias/accesorios.jpg'; title = 'File:Coffee Mug on table with creamer.jpg' },
@@ -43,7 +25,7 @@ $map = @(
 )
 
 $map += @(
-  # — Productos ————————————————————————————————
+
   @{ local = 'img/products/cum-001-01.jpg'; title = 'File:A bag of coffee J1.jpg' },
   @{ local = 'img/products/cum-001-02.jpg'; title = 'File:Coarsely grounded coffee beans in white bowl with intact roasted bean.png' },
   @{ local = 'img/products/cum-001-03.jpg'; title = 'File:Coffee pour over using Hario cone.jpg' },
@@ -87,7 +69,6 @@ function Get-ThumbUrls {
 
   $result = @{}
 
-  # La API admite 50 títulos por llamada.
   for ($i = 0; $i -lt $Titles.Count; $i += 40) {
     $end = [Math]::Min($i + 39, $Titles.Count - 1)
     $chunk = $Titles[$i..$end]

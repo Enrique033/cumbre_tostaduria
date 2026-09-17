@@ -14,7 +14,6 @@ export function useMediaQuery(query: string): boolean {
 
     const onChange = (e: MediaQueryListEvent) => setMatches(e.matches);
 
-    // Safari antiguo usa addListener
     if (typeof mq.addEventListener === 'function') {
       mq.addEventListener('change', onChange);
       return () => mq.removeEventListener('change', onChange);
@@ -24,6 +23,5 @@ export function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-/* Helpers preconfigurados con los breakpoints del sistema */
 export const useIsMobile = () => useMediaQuery('(max-width: 767px)');
 export const useIsDesktop = () => useMediaQuery('(min-width: 1024px)');

@@ -25,7 +25,6 @@ export const routes = {
   aboutAnchor: (anchor: string) => `/nosotros#${anchor}`,
 } as const;
 
-/** Genera un número de pedido ficticio. */
 export function generateOrderId(): string {
   const year = new Date().getFullYear();
   const seq = Math.floor(10000 + Math.random() * 89999);

@@ -4,7 +4,7 @@ import { cn } from '@/lib/cn';
 
 export interface BreadcrumbItem {
   label: string;
-  /** Si no se pasa `to`, el ítem se considera el actual (no clickable). */
+   
   to?: string;
 }
 
@@ -24,7 +24,7 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
       aria-label="Ruta de navegación"
       className={cn('font-sans text-caption text-muted', className)}
     >
-      {/* Mobile: colapsado */}
+      
       <ol className="flex items-center gap-1.5 sm:hidden">
         <li>
           <Link
@@ -40,7 +40,6 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         </li>
       </ol>
 
-      {/* Desktop: completo */}
       <ol className="hidden items-center gap-1.5 sm:flex">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -66,7 +65,6 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
         })}
       </ol>
 
-      {/* sr-only cuando hay elementos colapsados en mobile */}
       {middle.length > 0 && (
         <span className="sr-only">
           {middle.map((m) => m.label).join(' / ')}

@@ -24,7 +24,7 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
       )}
     >
       <header className="flex items-start gap-3">
-        {/* Avatar con iniciales */}
+        
         <span
           aria-hidden="true"
           className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 font-sans text-caption font-semibold text-brand"
@@ -42,7 +42,6 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
             </p>
           </div>
 
-          {/* Rating en estrellas */}
           <div
             className="mt-1 flex items-center gap-0.5"
             role="img"

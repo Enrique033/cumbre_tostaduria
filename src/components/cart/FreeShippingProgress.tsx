@@ -9,7 +9,6 @@ export function FreeShippingProgress() {
   const threshold = CONFIG.freeShippingThreshold;
   const remaining = totals.freeShippingRemaining;
 
-  // Envío gratis ya alcanzado
   if (remaining <= 0) {
     return (
       <div

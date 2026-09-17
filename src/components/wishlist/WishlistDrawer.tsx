@@ -12,11 +12,6 @@ import { useToast } from '@/app/providers/ToastProvider';
 import { useUI } from '@/app/providers/UIProvider';
 import type { Product } from '@/types/product';
 
-/**
- * Panel lateral de favoritos.
- * Guarda solo IDs en localStorage, así que la información del producto
- * (precio, imagen, stock) siempre sale del catálogo actual.
- */
 export function WishlistDrawer() {
   const { openLayer, close, openCart } = useUI();
   const { ids, count, remove, clear } = useWishlist();
@@ -191,4 +186,3 @@ export function WishlistDrawer() {
     </Drawer>
   );
 }
-

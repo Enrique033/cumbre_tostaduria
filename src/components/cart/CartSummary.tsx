@@ -74,8 +74,6 @@ export function CartSummary() {
   );
 }
 
-/* ---------- Helper local ---------- */
-
 interface RowProps {
   label: string;
   value: string;

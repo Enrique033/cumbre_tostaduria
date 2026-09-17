@@ -21,7 +21,6 @@ import { AboutPage } from '@/pages/AboutPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
 import type { Address } from '@/types/auth';
 
-/** Siembra un usuario demo y su sesión en localStorage. */
 function seedUser(
   id = 'u_test',
   name = 'Ana Prueba',
@@ -118,12 +117,10 @@ describe('integración de la aplicación', () => {
     expect(addButtons.length).toBeGreaterThan(0);
     await user.click(addButtons[0]!);
 
-    // El handler es asíncrono (setTimeout de 250ms); avanzamos para que se complete.
     await act(async () => {
       await vi.runAllTimersAsync();
     });
 
-    // El badge del carrito debe mostrar "1"
     const buttons = screen.getAllByRole('button');
     const cartButtons = buttons.filter((btn) => {
       const label = btn.getAttribute('aria-label') ?? '';
@@ -182,7 +179,6 @@ describe('cuentas y checkout con datos guardados', () => {
     await user.type(screen.getByLabelText(/^Repetir contraseña\s*\*?$/), 'cafecaliente1');
     await user.click(screen.getByRole('button', { name: 'Crear cuenta de prueba' }));
 
-    // Al crear la sesión el modal se cierra y el header muestra el menú de cuenta
     await waitFor(() => {
       expect(
         screen.queryByRole('dialog', { name: 'Tu cuenta Cumbre' }),

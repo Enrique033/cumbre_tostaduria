@@ -84,10 +84,10 @@ describe('cartReducer', () => {
 describe('calculateTotals', () => {
   it('calcula subtotal, cantidad y total', () => {
     const totals = calculateTotals([lineA, lineB]);
-    // 7800 + 2*5200 = 18200
+
     expect(totals.subtotal).toBe(18200);
     expect(totals.itemCount).toBe(3);
-    // Sin envío gratis (18200 >= 12000 → gratis)
+
     expect(totals.shipping).toBe(0);
     expect(totals.total).toBe(18200);
     expect(totals.freeShippingRemaining).toBe(0);

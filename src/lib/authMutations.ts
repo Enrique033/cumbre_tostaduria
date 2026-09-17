@@ -11,10 +11,8 @@ import {
   updateUser,
 } from './auth';
 
-/** Error de autenticación con mensaje apto para mostrar al usuario. */
 export class AuthError extends Error {}
 
-/** Quita las credenciales de un usuario antes de exponerlo. */
 export function toAuthUser(user: StoredUser): Omit<StoredUser, 'credential'> {
   const { credential: _credential, ...publicUser } = user;
   return publicUser;
@@ -26,7 +24,6 @@ export interface RegisterInput {
   password: string;
 }
 
-/** Crea una cuenta local y abre la sesión. */
 export async function register({ name, email, password }: RegisterInput): Promise<StoredUser> {
   const normalized = email.trim().toLowerCase();
   if (findUserByEmail(normalized)) {
@@ -46,7 +43,6 @@ export async function register({ name, email, password }: RegisterInput): Promis
   return user;
 }
 
-/** Inicia sesión con correo y contraseña verificando el hash. */
 export async function login(email: string, password: string): Promise<StoredUser> {
   const user = findUserByEmail(email);
   if (!user || !user.credential) {
@@ -60,7 +56,6 @@ export async function login(email: string, password: string): Promise<StoredUser
   return user;
 }
 
-/** Crea o vincula la cuenta a partir de un perfil de Google y abre sesión. */
 export async function loginWithGoogleProfile(profile: {
   email: string;
   name: string;
@@ -88,12 +83,10 @@ export async function loginWithGoogleProfile(profile: {
   return user;
 }
 
-/** Cierra la sesión actual. */
 export function logout(): void {
   clearSession();
 }
 
-/** Cambia la contraseña verificando la actual. */
 export async function changePassword(
   userId: string,
   currentPassword: string,

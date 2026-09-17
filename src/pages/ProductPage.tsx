@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
 import { flyToCart } from '@/lib/flyToCart';
 
-
 import { useParams } from 'react-router-dom';
 
 import { Button } from '@/components/ui/Button';
@@ -147,7 +146,6 @@ export function ProductPage() {
 
           <TastingNotes notes={product.tastingNotes} />
 
-          {/* Tarjeta de compra: presentación + molienda + CTA */}
           <div className='rounded-xl border border-border bg-surface p-5 shadow-sm'>
             <div className='space-y-5'>
               <VariantSelector

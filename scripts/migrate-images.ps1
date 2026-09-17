@@ -1,16 +1,7 @@
-# =============================================================
-#  Migración: galerías propias para productos cum-014..cum-032
-# =============================================================
-#  Reescribe el array `images` de cada producto con sus fotos
-#  propias (-01/-02/-03) y alts fieles a lo descargado.
-#  Requiere UTF-8 con BOM (se auto-convierte si hace falta).
-# =============================================================
-
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $path = Join-Path $root 'src/data/products.ts'
 
-# Asegura que el script se interprete como UTF-8 (PS 5.1)
 $raw = [IO.File]::ReadAllText($PSCommandPath, [Text.Encoding]::UTF8)
 if (-not $raw.StartsWith([char]0xFEFF)) {
   [IO.File]::WriteAllText($PSCommandPath, $raw, (New-Object Text.UTF8Encoding($true)))

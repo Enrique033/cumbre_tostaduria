@@ -31,7 +31,7 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
 
   return (
     <div className="mx-auto max-w-2xl px-5 py-16">
-      {/* Icono check */}
+      
       <div className="flex justify-center">
         <span
           aria-hidden="true"
@@ -50,7 +50,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
         </p>
       </div>
 
-      {/* Datos clave */}
       <dl className="mt-10 grid gap-4 sm:grid-cols-3">
         <KeyVal label="Pedido" value={order.orderId} />
         <KeyVal label="Entrega estimada" value={eta} />
@@ -66,7 +65,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
 
       <Divider className="my-8" />
 
-      {/* Items */}
       <ul className="space-y-4">
         {order.lines.map((line) => {
           const product = findProduct(line.productId);
@@ -111,7 +109,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
 
       <Divider className="my-6" />
 
-      {/* Totales */}
       <dl className="space-y-1.5">
         <Row label="Subtotal" value={formatPrice(order.subtotal)} />
         <Row
@@ -132,7 +129,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
         />
       </dl>
 
-      {/* CTAs */}
       <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">
         <Link to="/tienda">
           <Button fullWidth size="lg" variant="primary">
@@ -152,8 +148,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
     </div>
   );
 }
-
-/* ---------- Helpers locales ---------- */
 
 function estimateDelivery(method: 'standard' | 'express'): string {
   const days = method === 'express' ? 2 : 5;

@@ -2,7 +2,7 @@ import { cn } from '@/lib/cn';
 
 interface SkeletonProps {
   className?: string;
-  /** Si es true, ocupa el 100% del ancho del contenedor. */
+   
   fullWidth?: boolean;
 }
 

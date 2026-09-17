@@ -13,11 +13,11 @@ interface DrawerProps {
   side?: DrawerSide;
   width?: DrawerWidth;
   children: ReactNode;
-  /** Etiqueta accesible obligatoria. */
+   
   'aria-label': string;
-  /** id del elemento que titula el drawer, si existe. */
+   
   'aria-labelledby'?: string;
-  /** Deshabilita el cierre al hacer click en el backdrop. */
+   
   disableBackdropClose?: boolean;
 }
 
@@ -42,7 +42,6 @@ export function Drawer({
   useFocusTrap({ active: open, containerRef: panelRef });
   useLockBodyScroll(open);
 
-  // ESC
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -66,7 +65,7 @@ export function Drawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Backdrop */}
+      
       <div
         aria-hidden="true"
         className={cn(
@@ -74,7 +73,6 @@ export function Drawer({
         )}
       />
 
-      {/* Panel */}
       <div
         ref={panelRef}
         className={cn(

@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { cn } from '@/lib/cn';
 
 interface CountdownTimerProps {
-  /** Fecha objetivo ISO o timestamp. */
+   
   target: string | number | Date;
   className?: string;
-  /** Etiqueta visible arriba del contador. */
+   
   label?: string;
 }
 
@@ -39,7 +39,7 @@ export function CountdownTimer({ target, className, label }: CountdownTimerProps
   const targetMs = new Date(target).getTime();
 
   const [left, setLeft] = useState<TimeLeft>(() => diff(targetMs));
-  // Texto para lectores de pantalla, actualizado cada minuto.
+
   const [a11yText, setA11yText] = useState<string>('');
 
   useEffect(() => {
@@ -50,7 +50,6 @@ export function CountdownTimer({ target, className, label }: CountdownTimerProps
     return () => window.clearInterval(id);
   }, [targetMs]);
 
-  // Actualiza el texto accesible sólo cuando cambia el minuto (o termina).
   useEffect(() => {
     if (left.finished) {
       setA11yText('La promoción ha terminado.');
@@ -108,15 +107,12 @@ export function CountdownTimer({ target, className, label }: CountdownTimerProps
         <Unit value={left.seconds} label="s" pad />
       </div>
 
-      {/* Sólo para lectores de pantalla */}
       <span className="sr-only" aria-live="polite">
         {a11yText}
       </span>
     </div>
   );
 }
-
-/* ---------- Helpers locales ---------- */
 
 function Unit({
   value,

@@ -26,7 +26,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
   const [variantId, setVariantId] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
 
-  // Reset al abrir con un producto nuevo
   useEffect(() => {
     if (product) {
       const first = product.variants.find((v) => v.stock > 0) ?? product.variants[0];
@@ -47,7 +46,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
 
   useLockBodyScroll(isOpen);
 
-  // ESC
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -101,7 +99,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
           'animate-fade-in',
         )}
       >
-        {/* Botón cerrar */}
+        
         <button
           type="button"
           onClick={onClose}
@@ -118,7 +116,7 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
 
         <div className="flex-1 overflow-y-auto">
           <div className="grid gap-0 sm:grid-cols-2">
-            {/* Imagen */}
+            
             <div ref={imageRef} className="relative aspect-square bg-surface-2 sm:aspect-auto">
               <ProductImage
                 images={product.images}
@@ -128,7 +126,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
               />
             </div>
 
-            {/* Contenido */}
             <div className="flex flex-col gap-4 p-5 sm:p-6">
               <div>
                 <ProductBadges product={product} variant={variant} className="mb-2" />
@@ -165,7 +162,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
 
               <Divider />
 
-              {/* Variantes */}
               {product.variants.length > 1 && (
                 <div>
                   <p className="mb-2 font-sans text-caption uppercase tracking-wide text-muted">
@@ -205,7 +201,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
                 </div>
               )}
 
-              {/* Precio */}
               <div className="flex items-baseline gap-3">
                 <span className="font-sans text-price-lg font-semibold text-text tabular-nums">
                   {formatPrice(variant.price)}
@@ -222,7 +217,6 @@ export function ProductQuickView({ product, onClose }: ProductQuickViewProps) {
                 )}
               </div>
 
-              {/* Cantidad + añadir */}
               <div className="flex items-center gap-3 pt-1">
                 <div
                   role="group"

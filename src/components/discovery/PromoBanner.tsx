@@ -8,11 +8,11 @@ import { formatPrice } from '@/lib/format';
 import { findProduct } from '@/data/products';
 
 interface PromoBannerProps {
-  /** ID del producto destacado en la promo. */
+   
   productId: string;
-  /** Fecha de cierre de la promoción. */
+   
   endsAt: string | number | Date;
-  /** Texto sobre el contador. */
+   
   label?: string;
 }
 
@@ -24,7 +24,6 @@ export function PromoBanner({
   const product = findProduct(productId);
   if (!product) return null;
 
-  // Variante de referencia para mostrar precio (la primera disponible)
   const variant = product.variants.find((v) => v.stock > 0) ?? product.variants[0];
   if (!variant) return null;
 
@@ -41,7 +40,7 @@ export function PromoBanner({
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-gold/15 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent/25 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:py-16">
-        {/* Visual */}
+        
         <div className="order-2 lg:order-1">
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/15 shadow-lift">
             <div aria-hidden="true" className="absolute inset-x-8 top-3 z-10 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
@@ -58,7 +57,6 @@ export function PromoBanner({
           </div>
         </div>
 
-        {/* Texto + CTA */}
         <div className="order-1 space-y-5 lg:order-2">
           <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/15 px-3 py-1 font-sans text-caption font-semibold uppercase tracking-[0.2em] text-gold-soft">
             Lote de la semana

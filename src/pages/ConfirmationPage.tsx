@@ -19,7 +19,6 @@ export function ConfirmationPage() {
   );
   useDocumentMeta(meta);
 
-  // Limpia el snapshot al desmontar.
   useEffect(() => () => clearOrderSnapshot(), []);
 
   if (!order || (orderId && order.orderId !== orderId)) {

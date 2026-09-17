@@ -26,7 +26,7 @@ export function CustomerForm() {
       firstName, lastName: surname.join(' '),
       email: customer.email || user?.email || '', phone: address.phone,
       address: address.line1, district: address.district ?? address.city,
-      // No adivinar la ciudad de direcciones antiguas con un único campo.
+
       city: address.district ? address.city : '', reference: address.line2 ?? '',
     });
     setErrors({});
@@ -68,7 +68,6 @@ export function CustomerForm() {
     setStep(2);
   };
 
-  // No se puede continuar con el carrito vacío
   if (lines.length === 0) {
     return (
       <div className="rounded-md border border-warning/30 bg-warning/10 p-4">

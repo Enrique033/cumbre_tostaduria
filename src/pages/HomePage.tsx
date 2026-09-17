@@ -74,7 +74,7 @@ export function HomePage() {
   return (
     <>
       <Hero />
-      {/* cinta editorial */}
+      
       <div aria-hidden="true" className="overflow-hidden border-b border-border bg-coffee-900 py-2.5 text-gold-soft">
         <div className="animate-marquee flex w-max items-center gap-8 pr-8">
           {[...MARQUEE, ...MARQUEE].map((m, i) => (
@@ -88,7 +88,6 @@ export function HomePage() {
       <CategoryGrid />
       <FeaturedCarousel products={products} interval={6000} />
 
-      {/* Rail de cafe */}
       <section aria-labelledby='coffee-title' className='bg-bg'>
         <div className='mx-auto max-w-6xl px-5 py-12 lg:py-16'>
           <SectionHeader eyebrow={homeContent.coffee.eyebrow} title={homeContent.coffee.title} ctaTo='/tienda?categoria=cafe' ctaLabel={homeContent.coffee.cta} />
@@ -101,7 +100,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Franja origen / tueste */}
       <section aria-label='Nuestro origen y tueste' className='border-y border-border bg-surface'>
         <div className='mx-auto grid max-w-6xl gap-4 px-5 py-12 lg:grid-cols-3 lg:py-14'>
           <article className='reveal relative overflow-hidden rounded-2xl border border-border bg-coffee-900 p-6 text-brand-fg shadow-card'>
@@ -125,10 +123,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Promo de la semana */}
       {promoProduct && <PromoBanner productId={promoProduct.id} endsAt={nextSunday} />}
 
-      {/* Mas vendidos */}
       <section aria-labelledby='bestsellers-title' className='bg-bg'>
         <div className='mx-auto max-w-6xl px-5 py-12 lg:py-16'>
           <SectionHeader eyebrow={homeContent.bestsellers.eyebrow} title={homeContent.bestsellers.title} ctaTo='/tienda?orden=bestseller' ctaLabel={homeContent.bestsellers.cta} />
@@ -141,7 +137,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Suscripcion */}
       <section aria-labelledby='subscription-title' className='relative overflow-hidden border-y border-border bg-coffee-900 text-brand-fg'>
         <div aria-hidden='true' className='pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-gold/15 blur-3xl' />
         <div aria-hidden='true' className='pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl' />
@@ -184,7 +179,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Testimonios */}
       <section aria-labelledby='reviews-title' className='bg-bg'>
         <div className='mx-auto max-w-6xl px-5 py-12 lg:py-16'>
           <SectionHeader eyebrow={homeContent.reviews.eyebrow} title={homeContent.reviews.title} />

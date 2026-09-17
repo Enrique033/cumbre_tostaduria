@@ -28,7 +28,7 @@ export function useLocalStorage<T>(
             window.localStorage.setItem(key, JSON.stringify(next));
           }
         } catch {
-          /* ignorar cuota o modo privado */
+           
         }
 
         return next;
@@ -37,7 +37,6 @@ export function useLocalStorage<T>(
     [key],
   );
 
-  // Sincroniza cuando otra pestaña modifica la misma clave.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== key) return;

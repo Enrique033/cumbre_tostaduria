@@ -21,7 +21,7 @@ export function CartDrawer() {
       side="right"
       aria-label="Carrito de compras"
     >
-      {/* Header */}
+      
       <header className="flex items-center justify-between border-b border-border px-5 py-4">
         <h2 className="font-display text-heading-md text-text">
           Tu carrito
@@ -53,7 +53,6 @@ export function CartDrawer() {
         </button>
       </header>
 
-      {/* Body */}
       {lines.length === 0 ? (
         <EmptyCart />
       ) : (
@@ -78,7 +77,6 @@ export function CartDrawer() {
             </div>
           </div>
 
-          {/* Footer */}
           <footer className="border-t border-border bg-surface px-5 py-4">
             <CartSummary />
           </footer>

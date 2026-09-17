@@ -12,7 +12,7 @@ interface TabsProps {
   items: TabItem[];
   value: string;
   onChange: (id: string) => void;
-  /** Variante visual. */
+   
   variant?: 'underline' | 'pill';
   className?: string;
 }

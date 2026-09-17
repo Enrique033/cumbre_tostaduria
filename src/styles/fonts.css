@@ -1,28 +1,11 @@
-/* =========================================================
-   CUMBRE · Fuentes
-   Newsreader (display) · Inter (UI)
-   Self-hosted vía @fontsource-variable.
-   ========================================================= */
-
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/inter';
 
-/* ---------------------------------------------------------
-   Ajustes finos
-   --------------------------------------------------------- */
-
 :root {
-  /* Activación de características OpenType para Inter.
-     - cv11: 'a' con cola (más legible en cuerpo)
-     - ss01: 'l' con cola inferior
-     - tnum: números tabulares cuando se pide font-variant-numeric
-     - calt: ligaduras contextuales (por defecto en Inter) */
+   
   --font-feature-inter: 'cv11', 'ss01', 'calt';
 }
 
-/* Optimización de renderizado para la serif display.
-   Newsreader es variable y tiene buena cobertura;
-   estos ajustes evitan que el navegador "invente" pesos. */
 @supports (font-variation-settings: normal) {
   .font-display {
     font-optical-sizing: auto;

@@ -10,11 +10,11 @@ import type { Toast, ToastInput } from '@/types/ui';
 
 interface ToastContextValue {
   toasts: Toast[];
-  /** Muestra un toast. Devuelve el id por si se quiere descartar manualmente. */
+   
   push: (input: ToastInput) => string;
-  /** Descarta un toast por id. */
+   
   dismiss: (id: string) => void;
-  /** Limpia todos los toasts. */
+   
   clear: () => void;
 }
 

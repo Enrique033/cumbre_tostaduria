@@ -13,7 +13,7 @@ const HIGHLIGHTS = [
 ] as const;
 
 export function Hero() {
-  // Producto destacado para la tarjeta flotante
+
   const featured =
     products.find((p) => p.badges.includes('destacado')) ?? products[0];
 
@@ -25,11 +25,11 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="hero-grain relative overflow-hidden border-b border-border bg-cream"
     >
-      {/* halos decorativos */}
+      
       <div aria-hidden="true" className="hero-ring pointer-events-none absolute inset-0" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:py-20">
-        {/* Columna de texto */}
+        
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-sans text-caption font-medium uppercase tracking-[0.2em] text-brand shadow-xs backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
@@ -79,7 +79,6 @@ export function Hero() {
           </dl>
         </div>
 
-        {/* Columna visual */}
         <div className="relative">
           <div aria-hidden="true" className="absolute -left-6 -top-6 hidden h-28 w-28 rounded-2xl border border-gold/40 bg-gold-soft/70 backdrop-blur lg:block" />
           <picture>
@@ -98,12 +97,10 @@ export function Hero() {
             />
           </picture>
 
-          {/* sello tostado fresco */}
           <p className="absolute -right-2 top-5 hidden rotate-6 items-center gap-1.5 rounded-full bg-coffee-900 px-3 py-1.5 font-sans text-caption font-semibold uppercase tracking-[0.14em] text-gold-soft shadow-lg sm:inline-flex">
             Tostado esta semana
           </p>
 
-          {/* Tarjeta flotante con el producto destacado */}
           {featured && featuredVariant && (
             <Link
               to={`/producto/${featured.slug}`}

@@ -37,12 +37,10 @@ export function OrderReview() {
     setLocalSubmitting(true);
     startSubmit();
 
-    // Simulación: 1.2 s
     await new Promise((r) => setTimeout(r, 1200));
 
     const orderId = generateOrderId();
 
-    // Snapshot efímero para la página de confirmación.
     const orderTotals = calculateTotals(lines, { shippingMethod });
     saveOrderSnapshot({
       orderId,
@@ -76,7 +74,6 @@ export function OrderReview() {
         Revisa tu pedido
       </h2>
 
-      {/* Información */}
       <section className="rounded-md border border-border bg-surface p-4">
         <header className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-sans text-body font-semibold text-text">
@@ -108,7 +105,6 @@ export function OrderReview() {
         </dl>
       </section>
 
-      {/* Envío */}
       <section className="rounded-md border border-border bg-surface p-4">
         <header className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-sans text-body font-semibold text-text">
@@ -126,7 +122,6 @@ export function OrderReview() {
         <p className="font-sans text-body-sm text-muted">{shippingLabel}</p>
       </section>
 
-      {/* Pago */}
       <section className="rounded-md border border-border bg-surface p-4">
         <header className="mb-3 flex items-center justify-between gap-2">
           <h3 className="font-sans text-body font-semibold text-text">

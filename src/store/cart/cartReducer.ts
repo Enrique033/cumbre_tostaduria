@@ -9,16 +9,6 @@ export const initialCartState: CartState = {
   lines: [],
 };
 
-/**
- * Reducer puro del carrito. Sin efectos secundarios.
- * La persistencia se maneja en el provider con un useEffect.
- *
- * Reglas:
- *  - ADD_LINE con (productId, variantId) ya presente → incrementa cantidad.
- *  - ADD_LINE nueva → añade al final.
- *  - UPDATE_QUANTITY a 0 o menos → elimina la línea.
- *  - UPDATE_QUANTITY con cantidad no finita → ignora.
- */
 export function cartReducer(state: CartState, action: CartAction): CartState {
   switch (action.type) {
     case 'ADD_LINE': {
@@ -38,7 +28,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
       const merged: CartLine = {
         ...existing,
         quantity: existing.quantity + incoming.quantity,
-        // Mantén el precio más reciente.
+
         priceAtAdd: incoming.priceAtAdd,
       };
 
@@ -96,8 +86,7 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
     }
 
     default: {
-      // Exhaustividad: si añades una acción nueva sin manejar,
-      // TypeScript marcará este `never`.
+
       action satisfies never;
       return state;
     }

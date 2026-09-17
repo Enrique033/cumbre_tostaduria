@@ -4,7 +4,7 @@ import { useUI } from '@/app/providers/UIProvider';
 
 interface SearchBarProps {
   className?: string;
-  /** Texto placeholder. Por defecto: "Buscar café, región o método". */
+   
   placeholder?: string;
 }
 

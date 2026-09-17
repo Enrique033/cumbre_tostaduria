@@ -2,9 +2,9 @@ import { cn } from '@/lib/cn';
 
 interface DividerProps {
   className?: string;
-  /** Orientación. */
+   
   orientation?: 'horizontal' | 'vertical';
-  /** Añade espaciado vertical externo. */
+   
   spaced?: boolean;
 }
 

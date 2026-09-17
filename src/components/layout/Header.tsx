@@ -40,7 +40,6 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // ESC cierra el mega-menu
   useEffect(() => {
     if (!openMega) return;
     const onKey = (e: KeyboardEvent) => {
@@ -50,10 +49,8 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [openMega]);
 
-  // Clic fuera del header cierra el mega-menu
   useOnClickOutside(headerRef, () => setOpenMega(null), openMega !== null);
 
-  // Clic fuera y ESC cierran el menú de cuenta
   useOnClickOutside(accountRef, () => setOpenAccount(false), openAccount);
   useEffect(() => {
     if (!openAccount) return;
@@ -83,7 +80,7 @@ export function Header() {
       onMouseLeave={() => setOpenMega(null)}
     >
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-5">
-        {/* Mobile: menú */}
+        
         <IconButton
           aria-label="Abrir menú"
           variant="ghost"
@@ -93,7 +90,6 @@ export function Header() {
           <Menu size={20} />
         </IconButton>
 
-        {/* Logo */}
         <Link
           to="/"
           aria-label="CUMBRE — Inicio"
@@ -102,7 +98,6 @@ export function Header() {
           CUMBRE
         </Link>
 
-        {/* Nav desktop */}
         <nav
           aria-label="Navegación principal"
           className="ml-4 hidden lg:block"
@@ -139,14 +134,12 @@ export function Header() {
           </ul>
         </nav>
 
-        {/* Search desktop */}
         <div className="ml-auto hidden max-w-xs flex-1 lg:block">
           <SearchBar />
         </div>
 
-        {/* Acciones */}
         <div className="ml-auto flex items-center gap-1 lg:ml-2">
-          {/* Search mobile */}
+          
           <div className="lg:hidden">
             <SearchBar
               className="h-9 w-9 justify-center border-transparent bg-transparent px-0 hover:border-transparent hover:bg-surface-2"
@@ -154,7 +147,6 @@ export function Header() {
             />
           </div>
 
-          {/* Cuenta / iniciar sesión */}
           <div ref={accountRef} className="relative">
             <button
               type="button"
@@ -248,7 +240,6 @@ export function Header() {
             )}
           </div>
 
-          {/* Favoritos */}
           <button
             type="button"
             onClick={openWishlist}
@@ -284,7 +275,6 @@ export function Header() {
             )}
           </button>
 
-          {/* Cart con badge (ancla de la animación "vuelo al carrito") */}
           <button
             type="button"
             data-cart-anchor
@@ -315,7 +305,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mega-menu */}
       <MegaMenu open={openMega === 'Café'} onClose={() => setOpenMega(null)} />
     </header>
   );

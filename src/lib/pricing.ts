@@ -6,16 +6,6 @@ interface CalculateOptions {
   shippingMethod?: ShippingMethod;
 }
 
-/**
- * Calcula los totales del carrito.
- *
- * Reglas:
- *  - Los precios de las variantes ya incluyen IGV.
- *  - Si el subtotal ≥ `freeShippingThreshold`, el envío estándar es gratis.
- *  - El envío express SIEMPRE se cobra.
- *  - `discount` es 0 en esta demo (no hay cupones).
- *  - `taxIncluded` es la porción de IGV dentro del total (informativo).
- */
 export function calculateTotals(
   lines: CartLine[],
   options: CalculateOptions = {},
@@ -26,8 +16,7 @@ export function calculateTotals(
   let subtotal = 0;
 
   for (const line of lines) {
-    // Usa el precio actual del catálogo, no el `priceAtAdd`.
-    // Esto evita mostrar precios obsoletos si algo cambió.
+
     const variant = findVariant(line.productId, line.variantId);
     const unitPrice = variant?.price ?? line.priceAtAdd;
     subtotal += unitPrice * line.quantity;
@@ -70,7 +59,6 @@ export function calculateTotals(
   };
 }
 
-/** Etiqueta del envío para UI: "Gratis" o "S/ 12.00". */
 export function shippingLabel(shipping: number): string {
   return shipping === 0 ? 'Gratis' : formatCents(shipping);
 }

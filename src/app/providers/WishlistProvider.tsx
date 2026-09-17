@@ -12,7 +12,7 @@ const STORAGE_KEY = 'cumbre.wishlist';
 const MAX_ITEMS = 60;
 
 interface WishlistContextValue {
-  /** IDs de producto guardados, en orden de guardado. */
+   
   ids: string[];
   count: number;
   has: (productId: string) => boolean;
@@ -23,11 +23,6 @@ interface WishlistContextValue {
 
 const WishlistContext = createContext<WishlistContextValue | null>(null);
 
-/**
- * Favoritos persistidos en localStorage.
- * Solo se guardan IDs: los datos del producto siempre salen del catálogo,
- * así nunca quedan precios o imágenes obsoletas en el almacenamiento.
- */
 export function WishlistProvider({ children }: { children: ReactNode }) {
   const [ids, setIds] = useLocalStorage<string[]>(STORAGE_KEY, []);
 

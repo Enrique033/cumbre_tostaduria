@@ -5,7 +5,7 @@ type IconButtonSize = 'sm' | 'md' | 'lg';
 type IconButtonVariant = 'ghost' | 'solid' | 'outline';
 
 export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Etiqueta obligatoria para accesibilidad. */
+   
   'aria-label': string;
   variant?: IconButtonVariant;
   size?: IconButtonSize;

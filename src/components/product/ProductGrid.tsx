@@ -6,9 +6,9 @@ import type { Product } from '@/types/product';
 interface ProductGridProps {
   products: Product[];
   onQuickView?: (product: Product) => void;
-  /** Muestra skeletons en lugar de productos. */
+   
   loading?: boolean;
-  /** Número de skeletons si loading=true. Por defecto 8. */
+   
   skeletonCount?: number;
   className?: string;
 }

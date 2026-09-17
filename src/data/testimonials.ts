@@ -7,7 +7,6 @@ export interface Testimonial {
   demo: true;
 }
 
-/** Reseñas destacadas para la home. Ficticias. */
 export const testimonials: Testimonial[] = [
   {
     id: 'tst-01',

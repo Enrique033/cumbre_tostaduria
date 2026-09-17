@@ -20,8 +20,6 @@ import {
   type RegisterInput,
 } from '../../lib/authMutations';
 
-
-/** Valor expuesto por el contexto de autenticación. */
 export interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
@@ -34,7 +32,6 @@ export interface AuthContextValue {
 
 export const AuthContext = createContext<AuthContextValue | null>(null);
 
-/** Sincroniza la sesión de Google con el estado del provider. */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -48,7 +45,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     refresh();
     setLoading(false);
-    // Solo sesión local de demostración; no aceptar perfiles Google sin verificar.
+
     const onStorage = () => refresh();
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -80,7 +77,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
-/** Hook auxiliar para quienes prefieren importar desde el provider. */
 export function useAuthContext(): AuthContextValue {
   const context = useContext(AuthContext);
   if (!context) {

@@ -3,11 +3,11 @@ import { X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Selección visual. */
+   
   selected?: boolean;
-  /** Muestra el botón de cierre. */
+   
   onRemove?: () => void;
-  /** Icono opcional a la izquierda. */
+   
   icon?: ReactNode;
   children: ReactNode;
 }

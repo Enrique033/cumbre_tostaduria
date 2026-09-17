@@ -9,12 +9,6 @@ interface PersistedCart {
   lines: CartLine[];
 }
 
-/**
- * Carga el carrito desde localStorage.
- * Devuelve `null` si no hay nada guardado o si el esquema no es válido.
- * Valida cada línea contra el catálogo actual: descarta líneas huérfanas
- * y clampea cantidades al stock disponible.
- */
 export function loadCart(): { lines: CartLine[] } | null {
   if (typeof window === 'undefined') return null;
 
@@ -45,7 +39,7 @@ export function loadCart(): { lines: CartLine[] } | null {
         productId: line.productId,
         variantId: line.variantId,
         quantity,
-        // Actualiza el precio cacheado al actual.
+
         priceAtAdd: variant.price,
       });
     }
@@ -56,7 +50,6 @@ export function loadCart(): { lines: CartLine[] } | null {
   }
 }
 
-/** Persiste el carrito. Silencioso ante errores (modo privado, cuota). */
 export function saveCart(lines: CartLine[]): void {
   if (typeof window === 'undefined') return;
 
@@ -67,7 +60,7 @@ export function saveCart(lines: CartLine[]): void {
     };
     window.localStorage.setItem(CART_KEY, JSON.stringify(payload));
   } catch {
-    /* ignorar */
+     
   }
 }
 
@@ -76,13 +69,9 @@ export function clearCartStorage(): void {
   try {
     window.localStorage.removeItem(CART_KEY);
   } catch {
-    /* ignorar */
+     
   }
 }
-
-/* ─────────────────────────────────────────────
-   Snapshot efímero del pedido (sessionStorage)
-   ───────────────────────────────────────────── */
 
 const ORDER_SNAPSHOT_KEY = 'cumbre.order.snapshot';
 
@@ -105,7 +94,7 @@ export function saveOrderSnapshot(snapshot: OrderSnapshot): void {
   try {
     window.sessionStorage.setItem(ORDER_SNAPSHOT_KEY, JSON.stringify(snapshot));
   } catch {
-    /* ignorar */
+     
   }
 }
 
@@ -124,6 +113,6 @@ export function clearOrderSnapshot(): void {
   try {
     window.sessionStorage.removeItem(ORDER_SNAPSHOT_KEY);
   } catch {
-    /* ignorar */
+     
   }
 }

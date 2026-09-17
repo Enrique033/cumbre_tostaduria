@@ -14,7 +14,7 @@ const RECOMMENDED: Grind = 'v60';
 interface GrindSelectorProps {
   variants: ProductVariant[];
   selectedId: string;
-  /** Peso actualmente seleccionado. Filtra las variantes disponibles. */
+   
   currentWeight?: number;
   onChange: (variantId: string) => void;
   className?: string;

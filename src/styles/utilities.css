@@ -1,13 +1,5 @@
-/* =========================================================
-   CUMBRE · Utilidades
-   Animaciones y helpers personalizados
-   ========================================================= */
-
 @layer utilities {
-  /* ---------------------------------------------------------
-     Animaciones
-     --------------------------------------------------------- */
-
+   
   @keyframes shimmer {
     0% {
       transform: translateX(-100%);
@@ -88,12 +80,6 @@
     animation: slide-in-bottom var(--ease-slow) both;
   }
 
-  /* ---------------------------------------------------------
-     Helpers
-     --------------------------------------------------------- */
-
-  /* Oculta la scrollbar manteniendo el scroll.
-     Usado por carruseles y rails horizontales. */
   .scrollbar-none {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -102,23 +88,19 @@
     display: none;
   }
 
-  /* Contenedor de texto largo cómodo de leer */
   .prose-readable {
     max-width: 68ch;
   }
 
-  /* Conserva saltos de línea en descripciones largas */
   .whitespace-preserve {
     white-space: pre-line;
   }
 
-  /* — Display editorial — */
   .text-display-xl { font-size: var(--text-display-xl); line-height: var(--leading-display); letter-spacing: -0.02em; }
   .text-display-lg { font-size: var(--text-display-lg); line-height: var(--leading-display); letter-spacing: -0.02em; }
   .text-display-md { font-size: var(--text-display-md); line-height: 1.1; letter-spacing: -0.015em; }
   .font-display { font-family: var(--font-display); }
 
-  /* — Tarjetas premium — */
   .card-lift {
     transition: transform var(--ease-slow), box-shadow var(--ease-slow), border-color var(--ease-base);
   }
@@ -128,11 +110,9 @@
     border-color: color-mix(in srgb, var(--color-gold) 55%, var(--color-border));
   }
 
-  /* — Imagen con zoom suave — */
   .img-zoom img { transition: transform var(--ease-slow); }
   .img-zoom:hover img { transform: scale(1.05); }
 
-  /* — Hero: grano / textura sutil con CSS puro — */
   .hero-grain::before {
     content: '';
     position: absolute; inset: 0;
@@ -147,14 +127,12 @@
       radial-gradient(circle at 78% 68%, rgba(192,86,33,0.16), transparent 58%);
   }
 
-  /* — Marquee editorial — */
   @keyframes marquee-x {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
   .animate-marquee { animation: marquee-x 28s linear infinite; }
 
-  /* — Reveal on scroll — */
   @keyframes rise-in {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
@@ -164,7 +142,6 @@
   .reveal-2 { animation-delay: 0.14s; }
   .reveal-3 { animation-delay: 0.22s; }
 
-  /* — Carruseles — */
   @keyframes carousel-progress {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
@@ -174,7 +151,6 @@
     transform-origin: left;
   }
 
-  /* Respeto por usuarios que prefieren menos movimiento */
   @media (prefers-reduced-motion: reduce) {
     .animate-marquee,
     .animate-carousel-progress,

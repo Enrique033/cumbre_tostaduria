@@ -18,11 +18,6 @@ import { HelpPage } from '@/pages/HelpPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { SiteLayout } from '@/app/SiteLayout';
 
-/**
- * Rutas de la aplicación.
- * `/checkout` y su confirmación viven fuera del layout del sitio
- * (usan su propio header minimalista).
- */
 export const appRoutes: RouteObject[] = [
   {
     element: <SiteLayout />,

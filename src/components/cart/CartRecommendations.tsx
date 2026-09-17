@@ -13,7 +13,7 @@ export function CartRecommendations() {
     .filter((p) => !inCart.has(p.id))
     .filter((p) => p.variants.some((v) => v.stock > 0))
     .sort((a, b) => {
-      // Prioriza accesorios
+
       const score = (cat: string) => (cat === 'accesorios' ? 0 : 1);
       return score(a.category) - score(b.category);
     })

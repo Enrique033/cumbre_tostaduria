@@ -59,13 +59,13 @@ export function CatalogPage() {
       </header>
 
       <div className='grid gap-8 lg:grid-cols-[240px_1fr]'>
-        {/* Sidebar de filtros (desktop) */}
+        
         <aside className='hidden lg:block'>
           <FilterPanel variant='sidebar' />
         </aside>
 
         <div>
-          {/* Barra de herramientas */}
+          
           <div className='mb-4 flex flex-wrap items-center justify-between gap-3'>
             <p className='font-sans text-body-sm text-muted tabular-nums'>
               {results.length} {results.length === 1 ? 'producto' : 'productos'}
@@ -104,7 +104,6 @@ export function CatalogPage() {
         </div>
       </div>
 
-      {/* Sheet de filtros (mobile) */}
       <Drawer
         open={filterSheetOpen}
         onClose={() => setFilterSheetOpen(false)}

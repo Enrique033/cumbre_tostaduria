@@ -5,7 +5,7 @@ import type { Category } from '@/types/product';
 
 interface CategoryCardProps {
   category: Category;
-  /** Número de productos en la categoría. */
+   
   count: number;
   className?: string;
 }
@@ -35,10 +35,8 @@ export function CategoryCard({ category, count, className }: CategoryCardProps) 
         />
       </div>
 
-      {/* brillo superior */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-3 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
 
-      {/* Overlay inferior */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-coffee-900/90 via-coffee-900/35 to-transparent p-4 pt-14">
         <p className="inline-flex items-center gap-2 rounded-full bg-white/12 px-2.5 py-1 font-sans text-caption font-semibold text-white backdrop-blur-sm">
           {count} {count === 1 ? 'producto' : 'productos'}

@@ -8,13 +8,13 @@ type ButtonSize = 'sm' | 'md' | 'lg';
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Muestra un spinner y deshabilita el botón. */
+   
   loading?: boolean;
-  /** Icono a la izquierda del texto. */
+   
   leadingIcon?: ReactNode;
-  /** Icono a la derecha del texto. */
+   
   trailingIcon?: ReactNode;
-  /** Ocupa todo el ancho del contenedor. */
+   
   fullWidth?: boolean;
 }
 

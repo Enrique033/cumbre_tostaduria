@@ -1,10 +1,3 @@
-/**
- * Combina clases condicionales.
- *
- * Uso:
- *   cn('base', isActive && 'active', size === 'lg' && 'text-lg')
- *   cn(['base', 'other'], extra)
- */
 export type ClassValue =
   | string
   | number

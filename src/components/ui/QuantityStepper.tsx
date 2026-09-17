@@ -9,7 +9,7 @@ interface QuantityStepperProps {
   min?: number;
   max?: number;
   size?: StepperSize;
-  /** Etiqueta accesible. Por defecto: "Cantidad". */
+   
   label?: string;
   disabled?: boolean;
   className?: string;

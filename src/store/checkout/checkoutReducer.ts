@@ -6,10 +6,6 @@ import type {
   ShippingMethod,
 } from '@/types/checkout';
 
-/* ─────────────────────────────────────────────
-   Acciones
-   ───────────────────────────────────────────── */
-
 export type CheckoutAction =
   | { type: 'SET_STEP'; step: CheckoutStep }
   | { type: 'UPDATE_CUSTOMER'; patch: Partial<CustomerInfo> }
@@ -20,10 +16,6 @@ export type CheckoutAction =
   | { type: 'SUBMIT_START' }
   | { type: 'SUBMIT_SUCCESS' }
   | { type: 'RESET' };
-
-/* ─────────────────────────────────────────────
-   Estado inicial
-   ───────────────────────────────────────────── */
 
 const emptyCustomer: CustomerInfo = {
   firstName: '',
@@ -45,10 +37,6 @@ export const initialCheckoutState: CheckoutState = {
   isSubmitting: false,
 };
 
-/* ─────────────────────────────────────────────
-   Reducer
-   ───────────────────────────────────────────── */
-
 export function checkoutReducer(
   state: CheckoutState,
   action: CheckoutAction,
@@ -56,14 +44,13 @@ export function checkoutReducer(
   switch (action.type) {
     case 'SET_STEP': {
       if (state.step === action.step) return state;
-      // Al cambiar de paso, limpiamos los errores del paso anterior.
+
       return { ...state, step: action.step, errors: {} };
     }
 
     case 'UPDATE_CUSTOMER': {
       const nextCustomer: CustomerInfo = { ...state.customer, ...action.patch };
 
-      // Si el campo que se acaba de modificar tenía error, lo quitamos.
       let nextErrors = state.errors;
       const touchedFields = Object.keys(action.patch);
       const hasRelevantError = touchedFields.some((f) => f in state.errors);

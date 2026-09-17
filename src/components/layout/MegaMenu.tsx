@@ -27,7 +27,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
       )}
     >
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-[1fr_240px]">
-        {/* Regiones */}
+        
         <div>
           <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
             Por región
@@ -68,7 +68,6 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
           </div>
         </div>
 
-        {/* Producto destacado */}
         <aside className="border-l border-border pl-8">
           <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
             Esta semana

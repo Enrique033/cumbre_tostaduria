@@ -12,7 +12,7 @@ import type { Product } from '@/types/product';
 
 interface FeaturedCarouselProps {
   products: Product[];
-  /** Milisegundos por diapositiva cuando el autoplay está activo. */
+   
   interval?: number;
   className?: string;
 }
@@ -27,13 +27,6 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-/**
- * Carrusel de productos destacados de la home:
- * · Autoplay con pausa al hover/foco (y con movimiento reducido).
- * · Flechas, dots tipo pill y barra de progreso del slide.
- * · Swipe táctil con arrastre en vivo y teclado (flechas).
- * · Diapositivas inactivas `inert` (sin focus atrapado).
- */
 export function FeaturedCarousel({ products, interval = 6000, className }: FeaturedCarouselProps) {
   const slides = useMemo(() => products.slice(0, 6), [products]);
   const count = slides.length;
@@ -56,7 +49,6 @@ export function FeaturedCarousel({ products, interval = 6000, className }: Featu
   const next = useCallback(() => goTo(active + 1), [active, goTo]);
   const prev = useCallback(() => goTo(active - 1), [active, goTo]);
 
-  // Autoplay: se detiene con hover/foco o si el usuario prefiere menos movimiento.
   useEffect(() => {
     if (paused || count <= 1 || prefersReducedMotion()) return;
     const t = window.setInterval(next, interval);
@@ -76,8 +68,6 @@ export function FeaturedCarousel({ products, interval = 6000, className }: Featu
     push({ variant: 'success', title: 'Añadido al carrito', description: product.name });
   };
 
-  /* ---------- Swipe con pointer events ---------- */
-
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'mouse') return;
     pointerState.current = { id: e.pointerId, startX: e.clientX, captured: false };
@@ -92,7 +82,7 @@ export function FeaturedCarousel({ products, interval = 6000, className }: Featu
       try {
         e.currentTarget.setPointerCapture(st.id);
       } catch {
-        /* noop */
+         
       }
     }
     if (st.captured) setDrag(dx);
@@ -296,7 +286,6 @@ export function FeaturedCarousel({ products, interval = 6000, className }: Featu
             </div>
           </div>
 
-          {/* Dots + contador */}
           <div className='mt-5 flex items-center justify-between gap-4'>
             <div className='flex gap-1.5'>
               {slides.map((p, i) => (
@@ -318,7 +307,6 @@ export function FeaturedCarousel({ products, interval = 6000, className }: Featu
             </span>
           </div>
 
-          {/* Barra de progreso del autoplay */}
           <div className='relative mt-3 h-0.5 w-full overflow-hidden rounded-full bg-border/70'>
             <span
               key={`${active}-${paused}`}

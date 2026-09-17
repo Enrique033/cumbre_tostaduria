@@ -37,7 +37,7 @@ export function CartItem({ line }: CartItemProps) {
 
   return (
     <article className="flex gap-3 py-4">
-      {/* Imagen */}
+      
       <div className="h-20 w-20 shrink-0 overflow-hidden rounded-md bg-surface-2">
         {image && (
           <Image
@@ -51,7 +51,6 @@ export function CartItem({ line }: CartItemProps) {
         )}
       </div>
 
-      {/* Contenido */}
       <div className="flex min-w-0 flex-1 flex-col gap-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
@@ -79,7 +78,7 @@ export function CartItem({ line }: CartItemProps) {
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          {/* Stepper */}
+          
           <div
             role="group"
             aria-label={`Cantidad de ${product.name}`}
@@ -123,7 +122,6 @@ export function CartItem({ line }: CartItemProps) {
             </button>
           </div>
 
-          {/* Precio */}
           <p className="font-sans text-body-sm font-semibold text-text tabular-nums">
             {formatPrice(lineTotal)}
           </p>

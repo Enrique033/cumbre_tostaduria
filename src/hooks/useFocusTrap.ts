@@ -3,9 +3,9 @@ import { useEffect, type RefObject } from 'react';
 interface Options {
   active: boolean;
   containerRef: RefObject<HTMLElement | null>;
-  /** Selector opcional para el elemento inicial. Por defecto: primer focusable. */
+   
   initialFocusSelector?: string;
-  /** Devuelve el foco al abridor al desactivar. Por defecto true. */
+   
   returnFocus?: boolean;
 }
 
@@ -38,7 +38,6 @@ export function useFocusTrap({
 
     const previousActive = document.activeElement as HTMLElement | null;
 
-    // Foco inicial (diferido para que el contenedor esté montado y visible).
     const focusId = window.setTimeout(() => {
       const target = initialFocusSelector
         ? container.querySelector<HTMLElement>(initialFocusSelector)

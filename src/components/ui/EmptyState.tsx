@@ -5,7 +5,7 @@ interface EmptyStateProps {
   icon?: ReactNode;
   title: string;
   description?: string;
-  /** CTA principal u otras acciones. */
+   
   actions?: ReactNode;
   className?: string;
 }

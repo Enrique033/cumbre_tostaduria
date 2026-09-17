@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 export interface AccordionItem {
   id: string;
   title: string;
-  /** Subtítulo opcional bajo el título. */
+   
   subtitle?: string;
   content: ReactNode;
   disabled?: boolean;
@@ -13,9 +13,9 @@ export interface AccordionItem {
 
 interface AccordionProps {
   items: AccordionItem[];
-  /** Permite varios abiertos a la vez. */
+   
   allowMultiple?: boolean;
-  /** IDs abiertos por defecto (no controlado). */
+   
   defaultOpen?: string[];
   className?: string;
 }

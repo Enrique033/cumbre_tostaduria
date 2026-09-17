@@ -10,19 +10,19 @@ import {
 
 export interface UseFiltersReturn {
   filters: FilterState;
-  /** Número de filtros activos (excluye el sort). */
+   
   activeCount: number;
-  /** true si hay al menos un filtro activo. */
+   
   hasActiveFilters: boolean;
-  /** Reemplaza el estado completo de filtros. */
+   
   setFilters: (next: FilterState) => void;
-  /** Modifica parcialmente (merge). */
+   
   patchFilters: (patch: Partial<FilterState>) => void;
-  /** Quita un filtro concreto. */
+   
   clearFilter: (key: keyof FilterState) => void;
-  /** Limpia todo, dejando sólo el sort por defecto. */
+   
   clearFilters: () => void;
-  /** Cambia el ordenamiento. */
+   
   setSort: (sort: SortOption) => void;
 }
 
@@ -40,7 +40,7 @@ export function useFilters(): UseFiltersReturn {
   const setFilters = useCallback(
     (next: FilterState) => {
       const params = serializeFiltersToParams(next);
-      // replace: false para que el botón atrás funcione paso a paso
+
       setSearchParams(params, { replace: false });
     },
     [setSearchParams],
@@ -62,7 +62,7 @@ export function useFilters(): UseFiltersReturn {
   );
 
   const clearFilters = useCallback(() => {
-    // Preserva el ordenamiento actual
+
     const next: FilterState = { ...DEFAULT_FILTERS, sort: filters.sort };
     setFilters(next);
   }, [filters.sort, setFilters]);

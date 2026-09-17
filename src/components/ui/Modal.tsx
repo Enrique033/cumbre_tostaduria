@@ -14,7 +14,7 @@ interface ModalProps {
   children: ReactNode;
   'aria-label'?: string;
   'aria-labelledby'?: string;
-  /** Muestra el botón X en la esquina. */
+   
   showCloseButton?: boolean;
   disableBackdropClose?: boolean;
 }

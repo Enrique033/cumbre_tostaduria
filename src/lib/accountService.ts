@@ -13,7 +13,6 @@ import {
 import { subscriptionPlans } from '@/data/subscription';
 import { products } from '@/data/products';
 
-/** Datos de cuenta del usuario autenticado. */
 export interface AccountData {
   addresses: Address[];
   paymentMethods: PaymentMethod[];
@@ -29,8 +28,6 @@ export function fetchAccount(userId: string): AccountData {
     subscription: readSubscription(userId),
   };
 }
-
-/* ------------------------- Direcciones ------------------------- */
 
 export interface AddressDraft {
   id?: string;
@@ -84,8 +81,6 @@ export function makeDefaultAddress(userId: string, id: string): Address[] {
   writeAddresses(userId, next);
   return next;
 }
-
-/* ----------------------- Métodos de pago ----------------------- */
 
 export interface PaymentDraft {
   id?: string;
@@ -145,9 +140,6 @@ export function makeDefaultPaymentMethod(userId: string, id: string): PaymentMet
   return next;
 }
 
-/* ------------------------ Suscripción (demo) ------------------------- */
-
-/** Opciones de café disponibles para la suscripción de demostración. */
 export function subscriptionCoffeeOptions(): { value: string; label: string }[] {
   const coffees = products.filter((p) => p.category === 'cafe');
   return [
@@ -156,23 +148,18 @@ export function subscriptionCoffeeOptions(): { value: string; label: string }[] 
   ];
 }
 
-/** Frecuencias válidas de la suscripción de demostración. */
 export const SUBSCRIPTION_FREQUENCIES: SubscriptionFrequency[] = ['mensual', 'quincenal'];
 
 export interface SubscriptionDraft {
   planId: string;
   frequency: SubscriptionFrequency;
   coffeeSlug: string;
-  /** Dirección de entrega elegida (opcional, demo). */
+   
   addressId?: string;
-  /** Referencia de pago elegida (opcional, demo). */
+   
   paymentId?: string;
 }
 
-/**
- * Activa o reemplaza la suscripción de demostración del usuario.
- * Valida plan, frecuencia, café, dirección y pago; no genera cobros ni envíos.
- */
 export function activateSubscription(userId: string, draft: SubscriptionDraft) {
   if (!draft.planId.trim()) throw new Error('Elige un plan para continuar.');
   if (!subscriptionPlans.some((plan) => plan.id === draft.planId)) {
@@ -214,14 +201,12 @@ export function activateSubscription(userId: string, draft: SubscriptionDraft) {
   return subscription;
 }
 
-/** Calcula la próxima entrega sumando la frecuencia más las entregas omitidas. */
 export function nextDeliveryDate(frequency: SubscriptionFrequency, skippedCount = 0): string {
   const date = new Date();
   date.setDate(date.getDate() + (frequency === 'quincenal' ? 14 : 30) * (skippedCount + 1));
   return date.toISOString();
 }
 
-/** Omite la próxima entrega prevista (solo demostración, sin cobros). */
 export function skipNextDelivery(userId: string) {
   const current = readSubscription(userId);
   if (!current) throw new Error('No tienes una suscripción activa.');
@@ -237,7 +222,6 @@ export function skipNextDelivery(userId: string) {
   return subscription;
 }
 
-/** Pausa o reanuda la suscripción de demostración. */
 export function setSubscriptionPaused(userId: string, paused: boolean) {
   const current = readSubscription(userId);
   if (!current) throw new Error('No tienes una suscripción activa.');
@@ -251,7 +235,6 @@ export function setSubscriptionPaused(userId: string, paused: boolean) {
   return subscription;
 }
 
-/** Cancela la suscripción de demostración. */
 export function cancelSubscription(userId: string) {
   const current = readSubscription(userId);
   if (!current) throw new Error('No tienes una suscripción activa.');
@@ -264,8 +247,6 @@ export function cancelSubscription(userId: string) {
   return subscription;
 }
 
-/* ---------------------------- Pedidos --------------------------- */
-
 export interface OrderDraft {
   code: string;
   total: number;
@@ -273,7 +254,6 @@ export interface OrderDraft {
   address?: Address;
 }
 
-/** Registra un pedido evitando duplicados por código de orden. */
 export function saveOrder(userId: string, draft: OrderDraft): OrderRecord[] {
   const existing = listOrders(userId);
   if (existing.some((o) => o.code === draft.code)) {

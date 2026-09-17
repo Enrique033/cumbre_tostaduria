@@ -15,7 +15,7 @@ export function VariantSelector({
   onChange,
   className,
 }: VariantSelectorProps) {
-  // Agrupa por peso: la primera variante de cada peso define el label
+
   const byWeight = new Map<number, ProductVariant>();
   for (const v of variants) {
     if (v.weight === undefined) continue;
@@ -28,7 +28,6 @@ export function VariantSelector({
 
   if (weights.length <= 1) return null;
 
-  // Peso actual = peso de la variante seleccionada
   const current = variants.find((v) => v.id === selectedId);
   const currentWeight = current?.weight;
 
@@ -41,7 +40,7 @@ export function VariantSelector({
       <div role="radiogroup" aria-label="Presentación" className="flex flex-wrap gap-2">
         {weights.map((w) => {
           const isSelected = currentWeight === w.weight;
-          // Stock agregado entre todas las moliendas del mismo peso
+
           const totalStock = variants
             .filter((v) => v.weight === w.weight)
             .reduce((sum, v) => sum + v.stock, 0);
@@ -55,7 +54,7 @@ export function VariantSelector({
               aria-checked={isSelected}
               disabled={isSoldOut}
               onClick={() => {
-                // Cambia a la primera variante del peso con stock
+
                 const next =
                   variants.find((v) => v.weight === w.weight && v.stock > 0) ??
                   variants.find((v) => v.weight === w.weight);

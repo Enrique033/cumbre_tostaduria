@@ -18,10 +18,6 @@ interface SortSelectProps {
   className?: string;
 }
 
-/**
- * Selector de ordenamiento con el diseño de la web: botón tipo pill
- * con menú propio (no el <select> nativo del navegador).
- */
 export function SortSelect({ className }: SortSelectProps) {
   const { filters, setSort } = useFilters();
   const [open, setOpen] = useState(false);

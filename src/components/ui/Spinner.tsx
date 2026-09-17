@@ -5,7 +5,7 @@ type SpinnerSize = 'sm' | 'md' | 'lg';
 interface SpinnerProps {
   size?: SpinnerSize;
   className?: string;
-  /** Texto accesible para lectores de pantalla. */
+   
   label?: string;
 }
 

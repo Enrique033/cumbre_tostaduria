@@ -5,7 +5,7 @@ export interface Toast {
   variant?: ToastVariant;
   title: string;
   description?: string;
-  /** Milisegundos. Por defecto 4000. */
+   
   duration?: number;
 }
 

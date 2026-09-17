@@ -10,7 +10,7 @@ export function App() {
   return (
     <main className="min-h-screen bg-bg text-text">
       <div className="mx-auto max-w-5xl px-6 py-16 space-y-16">
-        {/* — Encabezado — */}
+        
         <header className="space-y-4">
           <p className="font-sans text-caption uppercase tracking-[0.2em] text-muted">
             Fase 1A · Primitivos UI
@@ -26,7 +26,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Tipografía — */}
         <section className="space-y-6">
           <SectionTitle>Tipografía</SectionTitle>
           <div className="space-y-3">
@@ -54,7 +53,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Colores — */}
         <section className="space-y-6">
           <SectionTitle>Colores</SectionTitle>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
@@ -72,7 +70,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Botones — */}
         <section className="space-y-6">
           <SectionTitle>Button</SectionTitle>
 
@@ -108,7 +105,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — IconButton — */}
         <section className="space-y-6">
           <SectionTitle>IconButton</SectionTitle>
           <div className="flex items-center gap-3">
@@ -132,7 +128,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Badges — */}
         <section className="space-y-6">
           <SectionTitle>Badge</SectionTitle>
           <div className="flex flex-wrap items-center gap-2">
@@ -160,7 +155,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Chips — */}
         <section className="space-y-6">
           <SectionTitle>Chip</SectionTitle>
           <div className="flex flex-wrap items-center gap-2">
@@ -176,7 +170,6 @@ export function App() {
 
         <Divider spaced />
 
-        {/* — Skeleton — */}
         <section className="space-y-6">
           <SectionTitle>Skeleton</SectionTitle>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -194,8 +187,6 @@ export function App() {
     </main>
   );
 }
-
-/* ---------- Helpers locales del banco de pruebas ---------- */
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (

@@ -5,7 +5,6 @@ import { routes } from '@/lib/routes';
 
 const STORAGE_KEY = 'cumbre.storage-notice.v1';
 
-/** Aviso informativo: cerrarlo NO autoriza tratamientos opcionales. */
 export function CookieBanner() {
   const [visible, setVisible] = useState(() => {
     try {
@@ -19,7 +18,7 @@ export function CookieBanner() {
     try {
       localStorage.setItem(STORAGE_KEY, 'dismissed');
     } catch {
-      // El aviso se puede cerrar aunque el navegador bloquee el almacenamiento.
+
     }
     setVisible(false);
   };
@@ -47,4 +46,3 @@ export function CookieBanner() {
     </aside>
   );
 }
-

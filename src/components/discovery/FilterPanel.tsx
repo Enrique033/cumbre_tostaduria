@@ -31,14 +31,13 @@ const PRICE_MAX = CONFIG.priceRange.max;
 
 interface FilterPanelProps {
   variant: 'sidebar' | 'sheet';
-  /** Sólo en variant='sheet': se llama al pulsar "Ver resultados". */
+   
   onApply?: () => void;
 }
 
 export function FilterPanel({ variant, onApply }: FilterPanelProps) {
   const { filters, setFilters, clearFilters } = useFilters();
 
-  // Conteo reactivo para el botón del sheet
   const resultCount = useMemo(
     () => filterProducts(products, filters).length,
     [filters],
@@ -90,7 +89,7 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
         variant === 'sheet' && 'h-full',
       )}
     >
-      {/* Cabecera del sheet */}
+      
       {variant === 'sheet' && (
         <header className="flex items-center justify-between border-b border-border px-5 py-4">
           <h2 className="font-display text-heading-md text-text">Filtrar</h2>
@@ -104,14 +103,13 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
         </header>
       )}
 
-      {/* Contenido desplazable */}
       <div
         className={cn(
           'flex-1',
           variant === 'sheet' && 'overflow-y-auto px-5',
         )}
       >
-        {/* Categoría */}
+        
         <FilterGroup
           title="Categoría"
           count={filters.categories.length}
@@ -131,7 +129,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           </ul>
         </FilterGroup>
 
-        {/* Región */}
         <FilterGroup
           title="Región"
           count={filters.regions.length}
@@ -151,7 +148,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           </ul>
         </FilterGroup>
 
-        {/* Precio */}
         <FilterGroup
           title="Precio"
           count={
@@ -171,7 +167,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           />
         </FilterGroup>
 
-        {/* Proceso */}
         <FilterGroup
           title="Proceso"
           count={filters.processes.length}
@@ -191,7 +186,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           </ul>
         </FilterGroup>
 
-        {/* Tueste */}
         <FilterGroup
           title="Tueste"
           count={filters.roasts.length}
@@ -211,7 +205,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           </ul>
         </FilterGroup>
 
-        {/* Disponibilidad */}
         <FilterGroup title="Disponibilidad" defaultOpen={false}>
           <ul className="space-y-2.5">
             <li>
@@ -227,7 +220,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
           </ul>
         </FilterGroup>
 
-        {/* Rating */}
         <FilterGroup title="Valoración" defaultOpen={false}>
           <ul className="space-y-2.5">
             {[4, 4.5].map((value) => (
@@ -249,7 +241,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
         </FilterGroup>
       </div>
 
-      {/* Footer del sheet */}
       {variant === 'sheet' && (
         <footer className="border-t border-border bg-surface px-5 py-4">
           <Button fullWidth size="lg" onClick={onApply}>
@@ -260,8 +251,6 @@ export function FilterPanel({ variant, onApply }: FilterPanelProps) {
     </div>
   );
 }
-
-/* ---------- Subcomponentes locales ---------- */
 
 interface FilterCheckboxProps {
   id: string;
@@ -318,20 +307,18 @@ function PriceRange({ min, max, value, onChange }: PriceRangeProps) {
   return (
     <div>
       <div className="relative h-5">
-        {/* Track base */}
+        
         <div
           aria-hidden="true"
           className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded-full bg-surface-2"
         />
 
-        {/* Rango activo */}
         <div
           aria-hidden="true"
           className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-brand"
           style={{ left: `${loPct}%`, right: `${100 - hiPct}%` }}
         />
 
-        {/* Slider min */}
         <input
           type="range"
           min={min}
@@ -355,7 +342,6 @@ function PriceRange({ min, max, value, onChange }: PriceRangeProps) {
           )}
         />
 
-        {/* Slider max */}
         <input
           type="range"
           min={min}

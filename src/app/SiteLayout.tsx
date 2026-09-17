@@ -11,11 +11,6 @@ import { SearchOverlay } from '@/components/discovery/SearchOverlay';
 import { MobileMenu } from '@/components/layout/MobileMenu';
 import { CookieBanner } from '@/components/layout/CookieBanner';
 
-/**
- * Layout del sitio: barra de anuncios, header con navegación,
- * contenido y footer. Incluye las capas globales (carrito,
- * favoritos, búsqueda, menú móvil) que necesitan contexto de router.
- */
 export function SiteLayout() {
   return (
     <div className="flex min-h-screen flex-col">
@@ -28,7 +23,6 @@ export function SiteLayout() {
 
       <Footer />
 
-      {/* Capas globales */}
       <AuthModal />
       <CartDrawer />
       <WishlistDrawer />

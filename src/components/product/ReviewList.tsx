@@ -9,7 +9,7 @@ interface ReviewListProps {
   reviews: Review[];
   rating: number;
   reviewCount: number;
-  /** Cuántas reseñas se muestran inicialmente. */
+   
   initialVisible?: number;
   className?: string;
 }
@@ -38,7 +38,6 @@ export function ReviewList({
         Reseñas
       </h2>
 
-      {/* Cabecera: media + distribución */}
       <div className="mt-6 grid gap-6 sm:grid-cols-[auto_1fr] sm:gap-10">
         <div>
           <p className="font-display text-display-md text-text tabular-nums">
@@ -69,7 +68,6 @@ export function ReviewList({
           </p>
         </div>
 
-        {/* Distribución */}
         <ul className="space-y-1.5">
           {[5, 4, 3, 2, 1].map((stars) => {
             const count = distribution[stars] ?? 0;
@@ -106,7 +104,6 @@ export function ReviewList({
         </ul>
       </div>
 
-      {/* Lista */}
       {reviews.length > 0 ? (
         <>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
@@ -136,8 +133,6 @@ export function ReviewList({
     </section>
   );
 }
-
-/* ---------- Helper local ---------- */
 
 function computeDistribution(reviews: Review[]): Record<number, number> {
   const out: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };

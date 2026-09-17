@@ -1,23 +1,9 @@
-/**
- * Estado de búsqueda.
- *
- * NOTA: el `SearchOverlay` actual gestiona la query con `useState` local.
- * Este reducer está pensado para el caso en que queramos:
- *  - persistir búsquedas recientes entre sesiones
- *  - compartir el estado de búsqueda con otras partes de la app
- *    (por ejemplo, un "últimos términos" en el catálogo)
- *  - navegar resultados con teclado de forma centralizada
- *
- * Si no se adopta el SearchProvider, este archivo no tiene consumidor
- * y puede eliminarse sin afectar al resto del proyecto.
- */
-
 export interface SearchState {
-  /** Término actualmente escrito. */
+   
   query: string;
-  /** Términos recientes, del más nuevo al más viejo. Máximo RECENT_LIMIT. */
+   
   recentSearches: string[];
-  /** Índice resaltado en la lista de resultados (para navegación con flechas). -1 = ninguno. */
+   
   highlightedIndex: number;
 }
 
@@ -28,10 +14,6 @@ export const initialSearchState: SearchState = {
   recentSearches: [],
   highlightedIndex: -1,
 };
-
-/* ─────────────────────────────────────────────
-   Acciones
-   ───────────────────────────────────────────── */
 
 export type SearchAction =
   | { type: 'SET_QUERY'; query: string }
@@ -45,10 +27,6 @@ export type SearchAction =
   | { type: 'HIGHLIGHT_RESET' }
   | { type: 'RESET' };
 
-/* ─────────────────────────────────────────────
-   Reducer
-   ───────────────────────────────────────────── */
-
 export function searchReducer(
   state: SearchState,
   action: SearchAction,
@@ -56,7 +34,7 @@ export function searchReducer(
   switch (action.type) {
     case 'SET_QUERY': {
       if (state.query === action.query) return state;
-      // Al cambiar la query se resetea el resaltado.
+
       return { ...state, query: action.query, highlightedIndex: -1 };
     }
 
@@ -122,12 +100,8 @@ export function searchReducer(
   }
 }
 
-/* ─────────────────────────────────────────────
-   Helpers
-   ───────────────────────────────────────────── */
-
 function pushRecent(list: string[], term: string): string[] {
-  // Quita duplicados case-insensitive y añade al frente.
+
   const filtered = list.filter(
     (t) => t.toLowerCase() !== term.toLowerCase(),
   );

@@ -5,9 +5,9 @@ import type { Product, ProductVariant } from '@/types/product';
 
 interface ProductBadgesProps {
   product: Product;
-  /** Variante activa. Si no se pasa, se usa la primera con stock. */
+   
   variant?: ProductVariant;
-  /** Máximo de badges a mostrar. Por defecto 2. */
+   
   max?: number;
   className?: string;
 }
@@ -21,7 +21,6 @@ export function ProductBadges({
   const activeVariant =
     variant ?? product.variants.find((v) => v.stock > 0) ?? product.variants[0];
 
-  // Regla dura: agotado desplaza a cualquier otro badge.
   const isSoldOut = product.badges.includes('agotado') || activeVariant?.stock === 0;
 
   if (isSoldOut) {
@@ -34,7 +33,6 @@ export function ProductBadges({
 
   const out: React.ReactNode[] = [];
 
-  // Oferta
   const hasDiscount =
     activeVariant &&
     typeof activeVariant.compareAtPrice === 'number' &&
@@ -51,7 +49,6 @@ export function ProductBadges({
     );
   }
 
-  // Frescura (solo café)
   if (
     product.category === 'cafe' &&
     product.roastedAt &&
@@ -71,7 +68,6 @@ export function ProductBadges({
     }
   }
 
-  // Nuevo
   if (product.badges.includes('nuevo') && out.length < max) {
     out.push(
       <Badge key="nuevo" variant="brand" icon={<Sparkles size={10} />}>
@@ -80,7 +76,6 @@ export function ProductBadges({
     );
   }
 
-  // Más vendido
   if (product.badges.includes('mas-vendido') && out.length < max) {
     out.push(
       <Badge key="vendido" variant="brand" icon={<TrendingUp size={10} />}>
@@ -89,7 +84,6 @@ export function ProductBadges({
     );
   }
 
-  // Destacado (último recurso)
   if (product.badges.includes('destacado') && out.length === 0) {
     out.push(
       <Badge key="destacado" variant="neutral">

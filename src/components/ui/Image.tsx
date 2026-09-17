@@ -3,24 +3,14 @@ import { ImageOff } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
-  /**
-   * Carga inmediata (above the fold). Añade `loading="eager"` y
-   * `fetchPriority="high"`.
-   */
+   
   priority?: boolean;
-  /** Texto corto que se muestra si la imagen no carga. */
+   
   fallbackLabel?: string;
-  /** Clases del bloque de respaldo. */
+   
   fallbackClassName?: string;
 }
 
-/**
- * `<img>` con estado de error integrado.
- *
- * Si el archivo no existe (o falla la red) se renderiza un bloque
- * neutro con el mismo tamaño en lugar del icono de imagen rota del
- * navegador. Así una demo sin conexión sigue viéndose correcta.
- */
 export function Image({
   priority = false,
   fallbackLabel,

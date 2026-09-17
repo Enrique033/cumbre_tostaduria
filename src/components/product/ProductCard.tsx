@@ -15,9 +15,9 @@ import type { Product } from '@/types/product';
 
 interface ProductCardProps {
   product: Product;
-  /** Callback para abrir el QuickView. Si no se pasa, no se muestra el botón. */
+   
   onQuickView?: (product: Product) => void;
-  /** Prioridad de carga de la primera imagen (usar 'high' en los rails de Home). */
+   
   priority?: boolean;
   className?: string;
 }
@@ -34,12 +34,10 @@ export function ProductCard({
 
   const isSaved = isSavedFn(product.id);
 
-  // Estado local para la microinteracción del botón
   const [adding, setAdding] = useState(false);
   const flyRef = useRef<HTMLDivElement | null>(null);
   const [added, setAdded] = useState(false);
 
-  // Variante por defecto: la primera con stock (o la primera si todas agotadas)
   const variant =
     product.variants.find((v) => v.stock > 0) ?? product.variants[0];
 
@@ -61,7 +59,7 @@ export function ProductCard({
     if (isSoldOut || adding) return;
 
     setAdding(true);
-    // Simula latencia mínima para que la microinteracción se perciba
+
     await new Promise((r) => setTimeout(r, 250));
 
     add(
@@ -111,7 +109,7 @@ export function ProductCard({
         className,
       )}
     >
-      {/* Imagen */}
+      
       <div ref={flyRef} className="relative aspect-[4/5] overflow-hidden bg-surface-2">
         <Link
           to={productUrl}
@@ -126,14 +124,12 @@ export function ProductCard({
           />
         </Link>
 
-        {/* Badges (esquina superior izquierda) */}
         <ProductBadges
           product={product}
           variant={variant}
           className="pointer-events-none absolute left-2.5 top-2.5 z-10"
         />
 
-        {/* Acciones flotantes (esquina superior derecha) */}
         <div
           className={cn(
             'absolute right-2.5 top-2.5 z-10 flex flex-col gap-1.5',
@@ -181,14 +177,12 @@ export function ProductCard({
         </div>
       </div>
 
-      {/* Contenido */}
       <div className="flex flex-1 flex-col gap-1.5 px-3 pb-3 pt-2.5">
-        {/* Categoría + subtítulo (una línea fija) */}
+        
         <p className="line-clamp-1 font-sans text-caption uppercase tracking-[0.12em] text-muted">
           {product.subtitle}
         </p>
 
-        {/* Nombre (reserva 2 líneas para alinear todas las tarjetas) */}
         <h3 className="line-clamp-2 min-h-[2.4em] font-sans text-body-sm font-medium leading-[1.2] text-text">
           <Link
             to={productUrl}
@@ -198,7 +192,6 @@ export function ProductCard({
           </Link>
         </h3>
 
-        {/* Rating (altura fija) */}
         <div className="flex h-[1.1em] items-center gap-1">
           <Star
             size={11}
@@ -213,7 +206,6 @@ export function ProductCard({
           </span>
         </div>
 
-        {/* Precio + CTA (botón full-width como en grandes tiendas) */}
         <div className="mt-auto pt-2">
           <div className="min-w-0">
             {hasDiscount && variant.compareAtPrice !== undefined ? (
@@ -221,8 +213,7 @@ export function ProductCard({
                 {formatPrice(variant.compareAtPrice)}
               </p>
             ) : (
-              // Reserva la línea del tachado para que el precio y el CTA
-              // queden a la misma altura en todas las tarjetas.
+
               <p aria-hidden="true" className="font-sans text-caption invisible">
                 &nbsp;
               </p>

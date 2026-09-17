@@ -1,9 +1,5 @@
 import type { CartLine } from '@/types/cart';
 
-/**
- * Acciones del reducer del carrito.
- * Cada acción es un objeto discriminado por `type`.
- */
 export type CartAction =
   | { type: 'ADD_LINE'; line: CartLine }
   | { type: 'REMOVE_LINE'; productId: string; variantId: string }
@@ -14,11 +10,6 @@ export type CartAction =
       quantity: number;
     }
   | { type: 'CLEAR' };
-
-/* ─────────────────────────────────────────────
-   Creadores de acción (opcionales)
-   Úsalos si prefieres no escribir literales.
-   ───────────────────────────────────────────── */
 
 export const cartActions = {
   addLine: (line: CartLine): CartAction => ({ type: 'ADD_LINE', line }),
