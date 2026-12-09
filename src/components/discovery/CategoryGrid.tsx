@@ -8,7 +8,7 @@ export function CategoryGrid() {
       <div className="mx-auto max-w-6xl px-5 py-12 lg:py-16">
         <header className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="font-sans text-caption uppercase tracking-[0.2em] text-muted">
+            <p className="font-sans text-caption font-semibold uppercase tracking-[0.18em] text-accent">
               Explorar
             </p>
             <h2
@@ -20,7 +20,7 @@ export function CategoryGrid() {
           </div>
         </header>
 
-        <ul className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {categories.map((category) => {
             const count = products.filter(
               (p) => p.category === category.id,

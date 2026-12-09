@@ -26,14 +26,14 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
           : 'pointer-events-none -translate-y-1 opacity-0',
       )}
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-8 lg:grid-cols-[1fr_240px]">
+      <div className="mx-auto grid max-w-6xl gap-7 px-5 py-6 lg:grid-cols-[1fr_220px]">
         
         <div>
-          <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
+          <p className="mb-3 font-sans text-caption font-semibold uppercase tracking-[0.16em] text-accent">
             Por región
           </p>
 
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3">
+          <ul className="grid max-w-xl grid-cols-2 gap-x-12 gap-y-0 border-y border-border py-2">
             {REGIONS.map((region) => {
               const count = coffees.filter(
                 (p) => p.origin?.region === region,
@@ -44,7 +44,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
                   <Link
                     to={`/tienda?categoria=cafe&region=${encodeURIComponent(region)}`}
                     onClick={onClose}
-                    className="inline-flex items-center gap-2 py-1 font-sans text-body-sm text-text hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
+                    className="inline-flex min-h-9 items-center justify-between gap-3 border-b border-border/60 py-1 pr-3 font-sans text-body-sm text-text transition-colors last:border-b-0 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
                   >
                     <span>{region}</span>
                     <span className="text-caption text-muted tabular-nums">
@@ -56,7 +56,7 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
             })}
           </ul>
 
-          <div className="mt-6 border-t border-border pt-4">
+          <div className="mt-3">
             <Link
               to="/tienda?categoria=cafe"
               onClick={onClose}
@@ -68,8 +68,8 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
           </div>
         </div>
 
-        <aside className="border-l border-border pl-8">
-          <p className="mb-3 font-sans text-caption uppercase tracking-[0.15em] text-muted">
+        <aside className="border-l border-border pl-6">
+          <p className="mb-2 font-sans text-caption font-semibold uppercase tracking-[0.16em] text-accent">
             Esta semana
           </p>
 
@@ -80,12 +80,12 @@ export function MegaMenu({ open, onClose }: MegaMenuProps) {
               className="group block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
             >
               {coffees[0].images[0] && (
-                <div className="aspect-square overflow-hidden rounded-md bg-surface-2">
+                <div className="aspect-[16/9] overflow-hidden rounded-sm bg-surface-2">
                   <Image
                     src={coffees[0].images[0]!.src}
                     alt={coffees[0].images[0]!.alt}
-                    width={240}
-                    height={240}
+                    width={220}
+                    height={124}
                     fallbackLabel={coffees[0].name}
                     className="h-full w-full object-cover transition-transform duration-[var(--ease-slow)] group-hover:scale-[1.03]"
                   />

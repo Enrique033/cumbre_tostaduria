@@ -8,21 +8,21 @@
 
 @theme {
    
-  --color-bg: #faf8f5;
+  --color-bg: #f7f4ee;
   --color-surface: #ffffff;
-  --color-surface-2: #f2eee8;
-  --color-text: #1c1a17;
-  --color-muted: #6b655c;
-  --color-border: #e3ddd4;
-  --color-border-2: #cfc7ba;
+  --color-surface-2: #efeadf;
+  --color-text: #191713;
+  --color-muted: #716a60;
+  --color-border: #ded7c9;
+  --color-border-2: #c9bfad;
 
   --color-brand: #2a3a33;
   --color-brand-hover: #1f2c26;
   --color-brand-fg: #f7f5f1;
 
-  --color-accent: #c05621;
-  --color-accent-hover: #a8481c;
-  --color-accent-soft: #f5e6dc;
+  --color-accent: #b64a22;
+  --color-accent-hover: #9e3e1b;
+  --color-accent-soft: #f1dfd2;
   --color-accent-fg: #fff7f0;
 
   --color-gold: #c9a24b;

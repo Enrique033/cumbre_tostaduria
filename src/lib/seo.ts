@@ -66,7 +66,7 @@ export function getHelpMetadata(): RouteMetadata {
 export function getCheckoutMetadata(): RouteMetadata {
   return {
     title: 'Checkout',
-    description: 'Completa tu pedido. Pago simulado — ningún cobro es real.',
+    description: 'Completa tus datos y envía tu solicitud de pedido por WhatsApp.',
   };
 }
 

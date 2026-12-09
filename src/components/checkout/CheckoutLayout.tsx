@@ -15,14 +15,15 @@ export function CheckoutLayout({ children }: CheckoutLayoutProps) {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
           <Link
             to="/"
-            className="font-display text-heading-sm text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex items-center gap-2 font-sans text-body-sm font-bold tracking-[0.18em] text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-brand/25 bg-bg font-display text-body font-normal normal-case tracking-normal">C</span>
             CUMBRE
           </Link>
 
           <span className="inline-flex items-center gap-1.5 font-sans text-caption text-muted">
             <Lock size={12} aria-hidden="true" />
-            Pago seguro simulado
+            Solicitud de pedido por WhatsApp
           </span>
         </div>
       </header>
@@ -37,11 +38,6 @@ export function CheckoutLayout({ children }: CheckoutLayoutProps) {
         </div>
       </main>
 
-      <footer className="mx-auto max-w-6xl px-5 pb-12">
-        <p className="text-center font-sans text-caption text-muted">
-          Esta es una demo. Ningún pago es procesado.
-        </p>
-      </footer>
     </div>
   );
 }

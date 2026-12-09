@@ -18,6 +18,8 @@ const taxRate = readNumber(env.VITE_TAX_RATE, 0.18);
 const freeShippingThreshold = readNumber(env.VITE_FREE_SHIPPING_THRESHOLD, 12000);
 const currency = readString(env.VITE_CURRENCY, 'PEN');
 const locale = readString(env.VITE_LOCALE, 'es-PE');
+const whatsappNumber = readString(env.VITE_WHATSAPP_NUMBER, '');
+const newsletterEndpoint = readString(env.VITE_NEWSLETTER_ENDPOINT, '');
 
 export const CONFIG = {
    
@@ -58,6 +60,8 @@ export const CONFIG = {
   freshnessDays: 7,
 
   appEnv: readString(env.VITE_APP_ENV, 'development'),
+  whatsappNumber,
+  newsletterEndpoint,
 } as const;
 
 export const DEFAULT_SHIPPING_METHOD: ShippingMethod = 'standard';

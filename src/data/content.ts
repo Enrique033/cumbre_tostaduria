@@ -8,8 +8,8 @@ export const brand = {
 export const homeContent = {
   hero: {
     eyebrow: 'Microlotes peruanos · Tostado en Lima',
-    title: 'Cosechado en altura.',
-    titleAccent: 'Tostado esta semana.',
+    title: 'Café con origen.',
+    titleAccent: 'Tostado con criterio.',
     subtitle:
       'Compramos directo a productores de Cajamarca, Cusco y Amazonas. Tostamos en lotes pequeños dos veces por semana y enviamos a todo el Perú.',
     primaryCta: 'Ver el café',

@@ -43,10 +43,10 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
 
       <div className="mt-6 text-center">
         <h1 className="font-display text-display-md text-text">
-          Pedido confirmado
+          Solicitud preparada
         </h1>
         <p className="mt-3 font-sans text-body text-muted">
-          Gracias, {order.customerName}. Tostamos tu café el próximo martes.
+          Gracias, {order.customerName}. Tu pedido está listo para coordinar por WhatsApp.
         </p>
       </div>
 
@@ -142,9 +142,6 @@ export function OrderSuccess({ order }: OrderSuccessProps) {
         </Link>
       </div>
 
-      <p className="mt-8 text-center font-sans text-caption text-muted">
-        Demo · ningún pago fue procesado
-      </p>
     </div>
   );
 }

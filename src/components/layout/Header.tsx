@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Heart, LogOut, Menu, Package, ShoppingCart, User, UserCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { IconButton } from '@/components/ui/IconButton';
@@ -21,6 +21,7 @@ const NAV = [
 ];
 
 export function Header() {
+  const location = useLocation();
   const { totals } = useCart();
   const { openCart, openMobileMenu, openWishlist, openAuth } = useUI();
   const { count: wishlistCount } = useWishlist();
@@ -73,9 +74,9 @@ export function Header() {
       ref={headerRef}
       role="banner"
       className={cn(
-        'sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-sm',
+        'sticky top-0 z-40 border-b border-border/90 bg-bg/92 backdrop-blur-md',
         'transition-[padding] duration-[var(--ease-base)]',
-        scrolled ? 'py-2' : 'py-3',
+        scrolled ? 'py-2' : 'py-3.5',
       )}
       onMouseLeave={() => setOpenMega(null)}
     >
@@ -93,9 +94,17 @@ export function Header() {
         <Link
           to="/"
           aria-label="CUMBRE — Inicio"
-          className="shrink-0 font-display text-heading-md text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
+          className="group shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
-          CUMBRE
+          <span className="flex items-center gap-2 font-sans text-[15px] font-bold tracking-[0.18em] text-brand">
+            <span
+              aria-hidden="true"
+              className="grid h-8 w-8 place-items-center rounded-full border border-brand/25 bg-surface-2 font-display text-body text-brand transition-transform duration-[var(--ease-slow)] group-hover:rotate-6"
+            >
+              C
+            </span>
+            CUMBRE
+          </span>
         </Link>
 
         <nav
@@ -106,6 +115,12 @@ export function Header() {
             {NAV.map((item) => {
               const hasMega = 'mega' in item && item.mega;
               const isOpen = openMega === item.label;
+              const selectedCategory = new URLSearchParams(location.search).get('categoria');
+              const categoryId = item.to.split('categoria=')[1];
+              const isActive = item.to === '/nosotros'
+                ? location.pathname === '/nosotros'
+                : location.pathname === '/tienda' &&
+                  (selectedCategory ? selectedCategory === categoryId : categoryId === 'cafe');
 
               return (
                 <li
@@ -116,14 +131,16 @@ export function Header() {
                     to={item.to}
                     aria-haspopup={hasMega ? 'true' : undefined}
                     aria-expanded={hasMega ? isOpen : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     onFocus={() => setOpenMega(hasMega ? item.label : null)}
                     className={cn(
-                      'inline-flex h-9 items-center rounded-md px-3',
+                      'relative inline-flex h-9 items-center px-3',
                       'font-sans text-body-sm font-medium text-text',
                       'transition-colors duration-[var(--ease-fast)]',
-                      'hover:bg-surface-2',
+                      'hover:text-brand',
                       'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
-                      isOpen && 'bg-surface-2',
+                      isActive && 'after:absolute after:bottom-0 after:left-3 after:right-3 after:h-px after:bg-accent',
+                      isOpen && 'text-brand',
                     )}
                   >
                     {item.label}

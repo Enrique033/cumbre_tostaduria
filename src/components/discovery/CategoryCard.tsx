@@ -15,12 +15,12 @@ export function CategoryCard({ category, count, className }: CategoryCardProps) 
     <Link
       to={`/tienda?categoria=${category.id}`}
       className={cn(
-        'card-lift group relative block overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-card',
+        'card-lift group relative block overflow-hidden rounded-[18px] border border-border/90 bg-surface-2 shadow-card',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
         className,
       )}
     >
-      <div className="aspect-[4/5] w-full overflow-hidden">
+      <div className="aspect-[4/5] w-full overflow-hidden sm:aspect-[5/6]">
         <Image
           src={category.image.src}
           alt={category.image.alt}

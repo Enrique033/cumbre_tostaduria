@@ -61,7 +61,7 @@ export const faqs: FaqGroup[] = [
         id: 'faq-pag-01',
         question: '¿Qué métodos de pago aceptan?',
         answer:
-          'Aceptamos tarjeta de crédito y débito, transferencia bancaria y Yape. Todos los pagos de esta demo son simulados: no se procesa ningún cobro real.',
+          'Aceptamos tarjeta de crédito y débito, transferencia bancaria y Yape. Coordina el medio de pago con nuestro equipo por WhatsApp.',
       },
       {
         id: 'faq-pag-02',

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, ArrowUp, ArrowUpRight, Coffee } from 'lucide-react';
 import { SocialBrandIcon, type SocialBrand } from './SocialBrandIcon';
@@ -5,6 +6,7 @@ import { cn } from '@/lib/cn';
 import { categories } from '@/data/categories';
 import { routes } from '@/lib/routes';
 import { PaymentBrandBadges } from '@/components/legal/PaymentBrandBadges';
+import { CONFIG } from '@/lib/config';
 
 const HELP_LINKS = [
   { label: 'Envíos y entregas', to: '/ayuda#envios' },
@@ -23,11 +25,37 @@ const BRAND_LINKS = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const [email, setEmail] = useState('');
+  const [newsletterMessage, setNewsletterMessage] = useState('');
+
+  const submitNewsletter = () => {
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setNewsletterMessage('Ingresa un correo válido.');
+      return;
+    }
+    if (!CONFIG.newsletterEndpoint) {
+      setNewsletterMessage('El formulario necesita conectar un proveedor de newsletters. No se ha enviado ni guardado tu correo.');
+      return;
+    }
+    fetch(CONFIG.newsletterEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim() }),
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error('newsletter_request_failed');
+        setEmail('');
+        setNewsletterMessage('Listo. Tu correo quedó registrado.');
+      })
+      .catch(() => {
+        setNewsletterMessage('No pudimos completar el registro. Inténtalo nuevamente.');
+      });
+  };
 
   return (
     <footer
       role="contentinfo"
-      className="border-t border-border bg-bg">
+      className="border-t border-border bg-[#f3efe5]">
       <div className="relative overflow-hidden bg-coffee-900 text-brand-fg">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-gold/20 blur-3xl" />
         <div className="relative mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between">
@@ -79,7 +107,6 @@ export function Footer() {
             </ul>
 
             <nav aria-label="Redes sociales" className="mt-6">
-              <p className="mb-3 text-caption font-medium text-muted">Encuéntranos en redes</p>
               <ul className="flex items-center gap-3">
                 {([
                   { brand: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/' },
@@ -93,7 +120,6 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-caption text-muted">Enlaces generales · perfiles de la marca pendientes.</p>
             </nav>
           </div>
 
@@ -123,13 +149,54 @@ export function Footer() {
           </FooterColumn>
         </div>
 
+        <section aria-labelledby="newsletter-title" className="mt-10 border-t border-border pt-8">
+          <div className="grid gap-5 sm:grid-cols-[1fr_420px] sm:items-end">
+            <div>
+              <p className="font-sans text-caption font-semibold uppercase tracking-[0.18em] text-accent">Desde la tostaduría</p>
+              <h2 id="newsletter-title" className="mt-2 font-display text-3xl text-text">
+                Un poco de café en tu bandeja de entrada.
+              </h2>
+            </div>
+            <div>
+              <div className="flex border-b border-border-2 focus-within:border-brand">
+                <label htmlFor="newsletter-email" className="sr-only">Correo de novedades</label>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.preventDefault();
+                      submitNewsletter();
+                    }
+                  }}
+                  placeholder="tu@correo.com"
+                  className="min-h-11 min-w-0 flex-1 bg-transparent px-0 py-2 font-sans text-body-sm outline-none placeholder:text-muted"
+                />
+                <button
+                  type="submit"
+                  onClick={submitNewsletter}
+                  className="min-h-11 shrink-0 px-3 font-sans text-body-sm font-semibold text-brand hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
+                  Avisarme
+                </button>
+              </div>
+              {newsletterMessage && (
+                <p role="status" className="mt-2 font-sans text-caption text-muted">
+                  {newsletterMessage}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
         <div className="mt-10 flex flex-col gap-6 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="mb-3 font-sans text-caption font-medium uppercase tracking-[0.15em] text-muted">
               Métodos de pago
             </p>
             <PaymentBrandBadges />
-            <p className="mt-3 text-caption text-muted">Compra de demostración · sin cobros reales.</p>
           </div>
           <a href="#root" className="inline-flex min-h-11 items-center gap-2 self-start rounded-md border border-border bg-surface px-4 text-body-sm text-brand transition-colors hover:border-brand sm:self-auto">
             Volver arriba <ArrowUp size={16} aria-hidden="true" />
@@ -140,8 +207,7 @@ export function Footer() {
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-5 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-sans text-caption text-muted">
-            © {year} CUMBRE Tostaduría. Demo ficticia — ningún pago es
-            procesado.
+            © {year} CUMBRE Tostaduría.
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">

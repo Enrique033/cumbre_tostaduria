@@ -28,17 +28,16 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Beneficios de comprar en CUMBRE"
-      className="relative border-y border-border bg-surface"
+      className="relative border-y border-border bg-white"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent" aria-hidden="true" />
-      <ul className="mx-auto grid max-w-6xl gap-3 px-5 py-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 lg:py-8">
+      <ul className="mx-auto grid max-w-6xl divide-y divide-border px-5 py-4 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-y-0 lg:px-5 lg:py-5">
         {SIGNALS.map(({ Icon, title, description }, i) => (
           <li
             key={title}
             className={cn(
-              'group flex items-start gap-3 rounded-xl border border-transparent p-3',
-              'transition-all duration-[var(--ease-base)] hover:border-border hover:bg-bg hover:shadow-sm',
-              i === 0 && 'sm:border-gold/30 sm:bg-gold-soft/40',
+              'group flex items-start gap-3 px-0 py-3 sm:px-4 lg:py-2',
+              i === 0 && 'sm:pl-0',
             )}
           >
             <span

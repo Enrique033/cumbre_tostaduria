@@ -83,7 +83,7 @@ export function CustomerForm() {
       {addresses.length > 0 && (
         <section aria-label="Direcciones guardadas" className="space-y-3 rounded-md border border-border bg-surface-2 p-4">
           <h2 className="font-display text-heading-md">¿Usamos una dirección guardada?</h2>
-          <p className="text-body-sm">Datos de demostración. Revisa el destinatario y completa la ciudad antes de continuar.</p>
+          <p className="text-body-sm">Revisa el destinatario y completa los datos de entrega antes de continuar.</p>
           {addresses.map(address => (
             <Button key={address.id} variant="secondary" onClick={() => applyAddress(address)}>
               Usar {address.label}{address.isDefault ? ' (predeterminada)' : ''}: {address.line1}

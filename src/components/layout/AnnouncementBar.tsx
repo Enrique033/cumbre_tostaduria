@@ -7,7 +7,7 @@ const DISMISS_DAYS = 7;
 
 const MESSAGES = {
   primary: 'Envío gratis desde S/ 120',
-  secondary: 'Tostamos martes y viernes en Lima',
+  secondary: 'Tu lote sale del tostador martes y viernes',
 } as const;
 
 function isDismissed(): boolean {

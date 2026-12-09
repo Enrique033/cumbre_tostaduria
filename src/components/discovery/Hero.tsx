@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Button } from '@/components/ui/Button';
 import { Image } from '@/components/ui/Image';
 import { homeContent } from '@/data/content';
@@ -13,7 +14,7 @@ const HIGHLIGHTS = [
 ] as const;
 
 export function Hero() {
-
+  const reduceMotion = useReducedMotion();
   const featured =
     products.find((p) => p.badges.includes('destacado')) ?? products[0];
 
@@ -21,31 +22,42 @@ export function Hero() {
     featured?.variants.find((v) => v.stock > 0) ?? featured?.variants[0];
 
   return (
-    <section
+    <motion.section
       aria-labelledby="hero-title"
-      className="hero-grain relative overflow-hidden border-b border-border bg-cream"
+      className="hero-grain relative overflow-hidden border-b border-border bg-[#f3efe4]"
+      initial={reduceMotion ? false : 'hidden'}
+      animate="visible"
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: 0.08 } },
+      }}
     >
-      
       <div aria-hidden="true" className="hero-ring pointer-events-none absolute inset-0" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/20 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-12 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:py-20">
+      <div aria-hidden="true" className="pointer-events-none absolute right-[43%] top-0 hidden h-full w-px bg-border/60 lg:block" />
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-10 sm:py-14 lg:grid-cols-[0.92fr_1.08fr] lg:items-center lg:gap-12 lg:py-14">
         
-        <div className="max-w-xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3 py-1.5 font-sans text-caption font-medium uppercase tracking-[0.2em] text-brand shadow-xs backdrop-blur">
+        <motion.div
+          className="max-w-xl"
+          variants={{
+            hidden: { opacity: 0, y: 16 },
+            visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+          }}
+        >
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3 py-1.5 font-sans text-caption font-semibold uppercase tracking-[0.16em] text-brand shadow-xs backdrop-blur">
             <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
             {homeContent.hero.eyebrow}
           </p>
 
           <h1
             id="hero-title"
-            className="mt-5 font-display text-display-xl text-text"
+            className="mt-5 max-w-[12ch] font-display text-[clamp(3.1rem,7vw,5.25rem)] leading-[0.92] tracking-[-0.035em] text-text"
           >
             {homeContent.hero.title}
             <br />
-            <span className="bg-gradient-to-r from-brand via-coffee-700 to-accent bg-clip-text text-transparent">{homeContent.hero.titleAccent}</span>
+            <span className="italic text-accent">{homeContent.hero.titleAccent}</span>
           </h1>
 
-          <p className="mt-6 max-w-md font-sans text-body text-muted">
+          <p className="mt-6 max-w-lg font-sans text-body text-muted">
             {homeContent.hero.subtitle}
           </p>
 
@@ -62,7 +74,7 @@ export function Hero() {
             </Link>
           </div>
 
-          <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-6">
+          <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-border pt-5">
             {HIGHLIGHTS.map((item) => (
               <div key={item.label}>
                 <dt className="sr-only">{item.label}</dt>
@@ -77,9 +89,15 @@ export function Hero() {
               </div>
             ))}
           </dl>
-        </div>
+        </motion.div>
 
-        <div className="relative">
+        <motion.div
+          className="relative"
+          variants={{
+            hidden: { opacity: 0, scale: 0.985 },
+            visible: { opacity: 1, scale: 1, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
+          }}
+        >
           <div aria-hidden="true" className="absolute -left-6 -top-6 hidden h-28 w-28 rounded-2xl border border-gold/40 bg-gold-soft/70 backdrop-blur lg:block" />
           <picture>
             <source
@@ -147,8 +165,8 @@ export function Hero() {
               />
             </Link>
           )}
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

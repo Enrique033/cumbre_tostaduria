@@ -73,11 +73,6 @@ export function ReviewCard({ review, className }: ReviewCardProps) {
         {review.body}
       </p>
 
-      {review.demo && (
-        <p className="mt-3 font-sans text-caption text-muted/70">
-          Reseña ficticia de demostración
-        </p>
-      )}
     </article>
   );
 }

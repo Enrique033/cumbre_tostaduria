@@ -6,6 +6,7 @@ import {
   LogOut,
   ShoppingBag,
   User,
+  X,
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { Drawer } from '@/components/ui/Drawer';
@@ -37,7 +38,7 @@ export function MobileMenu() {
       onClose={close}
       side="left"
       aria-label="Menú de navegación"
-      width="wide"
+      width="full"
     >
       <div className="flex h-full flex-col">
         
@@ -45,10 +46,19 @@ export function MobileMenu() {
           <Link
             to="/"
             onClick={handleNavigate}
-            className="font-display text-heading-md text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
+            className="flex items-center gap-2 font-sans text-body-sm font-bold tracking-[0.18em] text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
+            <span className="grid h-8 w-8 place-items-center rounded-full border border-brand/25 bg-surface-2 font-display text-body font-normal tracking-normal">C</span>
             CUMBRE
           </Link>
+          <button
+            type="button"
+            onClick={close}
+            aria-label="Cerrar menú"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border text-text hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <X size={19} aria-hidden="true" />
+          </button>
         </header>
 
         <nav aria-label="Menú principal" className="flex-1 overflow-y-auto">

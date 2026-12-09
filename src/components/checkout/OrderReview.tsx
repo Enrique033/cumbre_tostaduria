@@ -1,27 +1,27 @@
 import { useState, type FormEvent } from 'react';
-import { Pencil } from 'lucide-react';
+import { MessageCircle, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Divider } from '@/components/ui/Divider';
 import { useCheckout } from '@/app/providers/CheckoutProvider';
 import { useCart } from '@/app/providers/CartProvider';
 import { useToast } from '@/app/providers/ToastProvider';
-import { useNavigate } from 'react-router-dom';
 import { CONFIG } from '@/lib/config';
 import { calculateTotals } from '@/lib/pricing';
-import { saveOrderSnapshot } from '@/lib/storage';
+import { findProduct, findVariant } from '@/data/products';
+import { formatPrice } from '@/lib/format';
 
 const PAYMENT_LABELS: Record<NonNullable<ReturnType<typeof useCheckout>['state']['paymentMethod']>, string> = {
-  card: 'Tarjeta (demo)',
+  card: 'Tarjeta',
   transfer: 'Transferencia bancaria',
-  yape: 'Yape (demo)',
+  yape: 'Yape',
 };
 
 export function OrderReview() {
-  const { state, setStep, startSubmit, finishSubmit } = useCheckout();
-  const { lines, clear } = useCart();
+  const { state, setStep } = useCheckout();
+  const { lines } = useCart();
   const { push } = useToast();
-  const navigate = useNavigate();
   const [localSubmitting, setLocalSubmitting] = useState(false);
+  const [configurationError, setConfigurationError] = useState('');
 
   const { customer, shippingMethod, paymentMethod } = state;
 
@@ -30,42 +30,58 @@ export function OrderReview() {
       ? CONFIG.shippingRates.express.label
       : CONFIG.shippingRates.standard.label;
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!shippingMethod || !paymentMethod || lines.length === 0) return;
 
+    if (!CONFIG.whatsappNumber) {
+      setConfigurationError('Falta configurar el número comercial de WhatsApp en VITE_WHATSAPP_NUMBER.');
+      return;
+    }
+
     setLocalSubmitting(true);
-    startSubmit();
-
-    await new Promise((r) => setTimeout(r, 1200));
-
-    const orderId = generateOrderId();
-
+    setConfigurationError('');
     const orderTotals = calculateTotals(lines, { shippingMethod });
-    saveOrderSnapshot({
-      orderId,
-      placedAt: new Date().toISOString(),
-      customerName: `${customer.firstName} ${customer.lastName}`.trim(),
-      shippingMethod,
-      district: customer.district,
-      city: customer.city,
-      lines,
-      subtotal: orderTotals.subtotal,
-      shipping: orderTotals.shipping,
-      taxIncluded: orderTotals.taxIncluded,
-      total: orderTotals.total,
-    });
+    const productLines = lines
+      .map((line) => {
+        const product = findProduct(line.productId);
+        const variant = findVariant(line.productId, line.variantId);
+        if (!product || !variant) return null;
+        return `- ${product.name} - ${variant.label} x ${line.quantity} - ${formatPrice(variant.price * line.quantity)}`;
+      })
+      .filter(Boolean)
+      .join('\n');
 
-    finishSubmit();
-    clear();
+    const message = [
+      'Hola, CUMBRE.',
+      '',
+      'Quisiera realizar la siguiente solicitud de pedido:',
+      '',
+      productLines,
+      '',
+      `Subtotal: ${formatPrice(orderTotals.subtotal)}`,
+      `Envío (${shippingLabel}): ${formatPrice(orderTotals.shipping)}`,
+      `Total: ${formatPrice(orderTotals.total)}`,
+      '',
+      `Cliente: ${customer.firstName} ${customer.lastName}`.trim(),
+      `Teléfono: ${customer.phone}`,
+      `Entrega: ${customer.address}${customer.reference ? ` · ${customer.reference}` : ''}, ${customer.district}, ${customer.city}`,
+      '',
+      'Quedo atento a la confirmación y coordinación de pago.',
+    ].join('\n');
+
+    window.open(
+      `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener,noreferrer',
+    );
 
     push({
       variant: 'success',
-      title: 'Pedido confirmado',
-      description: `Número ${orderId}`,
+      title: 'Solicitud preparada',
+      description: 'WhatsApp se abrió con el pedido listo para enviar.',
     });
-
-    navigate(`/checkout/confirmacion/${orderId}`, { replace: true });
+    window.setTimeout(() => setLocalSubmitting(false), 400);
   };
 
   return (
@@ -143,6 +159,12 @@ export function OrderReview() {
 
       <Divider />
 
+      {configurationError && (
+        <p role="alert" className="rounded-md border border-warning/40 bg-warning/10 px-4 py-3 font-sans text-body-sm text-coffee-700">
+          {configurationError}
+        </p>
+      )}
+
       <div className="flex items-center justify-between pt-2">
         <Button
           variant="ghost"
@@ -157,16 +179,11 @@ export function OrderReview() {
           size="lg"
           loading={localSubmitting}
           disabled={lines.length === 0}
+          leadingIcon={<MessageCircle size={17} aria-hidden="true" />}
         >
-          {localSubmitting ? 'Procesando…' : 'Confirmar pedido'}
+          {localSubmitting ? 'Preparando…' : 'Enviar pedido por WhatsApp'}
         </Button>
       </div>
     </form>
   );
-}
-
-function generateOrderId(): string {
-  const year = new Date().getFullYear();
-  const seq = Math.floor(10000 + Math.random() * 89999);
-  return `CUM-${year}-${seq}`;
 }

@@ -105,7 +105,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-card transition-all duration-[var(--ease-slow)] hover:shadow-lift',
+        'group relative flex h-full flex-col overflow-hidden rounded-[14px] border border-border/90 bg-surface transition-all duration-[var(--ease-slow)] hover:-translate-y-1 hover:border-border-2 hover:shadow-lift',
         className,
       )}
     >

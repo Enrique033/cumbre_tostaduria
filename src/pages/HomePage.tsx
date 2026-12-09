@@ -24,7 +24,7 @@ const MARQUEE = ['Geisha · Cajamarca 88 pts', 'Tostamos martes y viernes', 'Com
 
 function SectionHeader({ eyebrow, title, ctaTo, ctaLabel }: { eyebrow: string; title: string; ctaTo?: string; ctaLabel?: string }) {
   return (
-    <header className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <header className="mb-9 flex flex-wrap items-end justify-between gap-5 border-b border-border pb-5">
       <div className="max-w-xl">
         <p className="inline-flex items-center gap-2 font-sans text-caption font-semibold uppercase tracking-[0.22em] text-accent">
           <span aria-hidden="true" className="h-px w-7 bg-accent/60" />
@@ -101,24 +101,33 @@ export function HomePage() {
       </section>
 
       <section aria-label='Nuestro origen y tueste' className='border-y border-border bg-surface'>
-        <div className='mx-auto grid max-w-6xl gap-4 px-5 py-12 lg:grid-cols-3 lg:py-14'>
-          <article className='reveal relative overflow-hidden rounded-2xl border border-border bg-coffee-900 p-6 text-brand-fg shadow-card'>
-            <Mountain size={28} aria-hidden='true' className='text-gold' />
-            <h3 className='mt-4 font-display text-heading-md'>5 regiones, 1 estándar: 83+ SCA</h3>
-            <p className='mt-2 font-sans text-body-sm text-white/75'>Compramos directo en Cajamarca, Cusco, Amazonas, San Martín y Junín. Sin mezclas opacas.</p>
+        <div className='mx-auto grid max-w-6xl gap-px bg-border px-5 py-12 lg:grid-cols-3 lg:py-14'>
+          <article className='reveal relative overflow-hidden bg-coffee-900 p-7 text-brand-fg lg:rounded-l-2xl'>
+            <div className='flex items-center justify-between'>
+              <Mountain size={28} aria-hidden='true' className='text-gold' />
+              <span className='font-sans text-caption tabular-nums text-gold-soft/70'>01</span>
+            </div>
+            <h3 className='mt-14 max-w-xs font-display text-[1.9rem] leading-[1.05]'>5 regiones. Un estándar medible.</h3>
+            <p className='mt-4 font-sans text-body-sm leading-relaxed text-white/70'>Compramos lotes con trazabilidad real en Cajamarca, Cusco, Amazonas, San Martín y Junín.</p>
           </article>
-          <article className='reveal reveal-1 relative overflow-hidden rounded-2xl border border-border bg-surface p-0 shadow-card'>
-            <Image src='/img/editorial/tueste.jpg' alt='Tostadora en pleno tueste' width={640} height={420} className='h-44 w-full object-cover' />
-            <div className='p-6'>
-              <h3 className='flex items-center gap-2 font-display text-heading-md text-text'><Flame size={18} className='text-accent' /> Tueste martes y viernes</h3>
-              <p className='mt-2 font-sans text-body-sm text-muted'>Lotes de 12 kg. Cada bolsa lleva su fecha de tueste impresa.</p>
+          <article className='reveal reveal-1 relative overflow-hidden bg-surface p-0'>
+            <Image src='/img/editorial/tueste.jpg' alt='Tostadora en pleno tueste' width={640} height={420} className='h-52 w-full object-cover' />
+            <div className='p-7'>
+              <div className='flex items-center justify-between'>
+                <h3 className='flex items-center gap-2 font-display text-heading-md text-text'><Flame size={18} className='text-accent' /> Dos tuestes semanales</h3>
+                <span className='font-sans text-caption tabular-nums text-muted'>02</span>
+              </div>
+              <p className='mt-3 font-sans text-body-sm leading-relaxed text-muted'>Lotes de 12 kg y fecha de tueste impresa en cada bolsa.</p>
             </div>
           </article>
-          <article className='reveal reveal-2 relative overflow-hidden rounded-2xl border border-gold/40 bg-gold-soft p-6 shadow-card'>
-            <Award size={28} aria-hidden='true' className='text-accent' />
-            <h3 className='mt-4 font-display text-heading-md text-text'>Cata con puntaje real</h3>
-            <p className='mt-2 font-sans text-body-sm text-coffee-700'>Geisha 88, Bourbon 87, Typica 86. Si no lo catamos, no lo vendemos.</p>
-            <Link to='/nosotros' className='mt-4 inline-flex items-center gap-1.5 font-sans text-body-sm font-semibold text-brand hover:underline'>Cómo lo tostamos <ArrowRight size={14} /></Link>
+          <article className='reveal reveal-2 relative overflow-hidden bg-gold-soft p-7 lg:rounded-r-2xl'>
+            <div className='flex items-center justify-between'>
+              <Award size={28} aria-hidden='true' className='text-accent' />
+              <span className='font-sans text-caption tabular-nums text-coffee-700'>03</span>
+            </div>
+            <h3 className='mt-14 font-display text-[1.9rem] leading-[1.05] text-text'>Cata antes de vender</h3>
+            <p className='mt-4 font-sans text-body-sm leading-relaxed text-coffee-700'>Solo seleccionamos café con 83 puntos SCA o más. Si no pasa la cata, no entra al catálogo.</p>
+            <Link to='/nosotros' className='mt-5 inline-flex items-center gap-1.5 border-b border-coffee-700/30 pb-1 font-sans text-body-sm font-semibold text-brand'>Conocer el proceso <ArrowRight size={14} /></Link>
           </article>
         </div>
       </section>
@@ -137,10 +146,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby='subscription-title' className='relative overflow-hidden border-y border-border bg-coffee-900 text-brand-fg'>
-        <div aria-hidden='true' className='pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-gold/15 blur-3xl' />
-        <div aria-hidden='true' className='pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent/20 blur-3xl' />
-        <div className='relative mx-auto grid max-w-6xl gap-8 px-5 py-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:py-16'>
+      <section aria-labelledby='subscription-title' className='relative overflow-hidden border-y border-coffee-900 bg-coffee-900 text-brand-fg'>
+        <div aria-hidden='true' className='pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:36px_36px]' />
+        <div className='relative mx-auto grid max-w-6xl gap-9 px-5 py-12 lg:grid-cols-[0.86fr_1.14fr] lg:items-end lg:py-16'>
           <div>
             <p className='font-sans text-caption font-semibold uppercase tracking-[0.22em] text-gold-soft'>
               {homeContent.subscription.eyebrow}
@@ -156,9 +164,9 @@ export function HomePage() {
             </p>
           </div>
 
-          <ul className='grid gap-4 sm:grid-cols-2'>
+          <ul className='grid gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/15 sm:grid-cols-2'>
             {subscriptionPlans.map((plan) => (
-              <li key={plan.id} className='rounded-2xl border border-white/15 bg-white/[0.07] p-5 backdrop-blur-sm transition-transform duration-[var(--ease-slow)] hover:-translate-y-1'>
+              <li key={plan.id} className='bg-[#2a211a]/95 p-6 transition-colors duration-[var(--ease-base)] hover:bg-white/[0.06]'>
                 <p className='font-sans text-body font-semibold text-white'>{plan.name}</p>
                 <p className='mt-1 font-sans text-price-lg font-semibold text-gold-soft tabular-nums'>
                   {formatPrice(plan.price)}

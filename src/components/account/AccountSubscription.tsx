@@ -50,8 +50,8 @@ export function AccountSubscription({ userId }: AccountSubscriptionProps) {
       setSubscription(next);
       setMessage(
         wasActive
-          ? 'Suscripción de prueba actualizada. No se genera ningún cobro.'
-          : 'Suscripción de prueba activada. No se genera ningún cobro.',
+          ? 'Suscripción actualizada.'
+          : 'Suscripción activada.',
       );
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'No se pudo guardar.');

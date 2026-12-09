@@ -9,17 +9,19 @@ export function AboutPage() {
   useDocumentMeta(meta);
 
   return (
-    <div className='mx-auto max-w-3xl px-5 py-12 lg:py-20'>
-      <header id='origenes' className='scroll-mt-24'>
-        <p className='font-sans text-caption uppercase tracking-[0.2em] text-muted'>
+    <div className='mx-auto max-w-6xl px-5 py-12 lg:py-16'>
+      <header id='origenes' className='scroll-mt-24 grid gap-8 border-b border-border pb-12 lg:grid-cols-[0.72fr_1.28fr]'>
+        <p className='font-sans text-caption font-semibold uppercase tracking-[0.18em] text-accent'>
           {aboutContent.hero.eyebrow}
         </p>
-        <h1 className='mt-3 font-display text-display-lg text-text'>
-          {aboutContent.hero.title}
-        </h1>
-        <p className='mt-4 font-sans text-body text-muted prose-readable'>
-          {aboutContent.hero.body}
-        </p>
+        <div>
+          <h1 className='max-w-3xl font-display text-[clamp(3.2rem,7vw,5.5rem)] leading-[0.94] tracking-[-0.035em] text-text'>
+            {aboutContent.hero.title}
+          </h1>
+          <p className='mt-6 max-w-xl font-sans text-body text-muted prose-readable'>
+            {aboutContent.hero.body}
+          </p>
+        </div>
       </header>
 
       <section id='tueste' aria-labelledby='method-title' className='mt-14 scroll-mt-24'>

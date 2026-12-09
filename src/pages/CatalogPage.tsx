@@ -45,7 +45,7 @@ export function CatalogPage() {
   useDocumentMeta(meta);
 
   return (
-    <div className='mx-auto max-w-6xl px-5 py-8 lg:py-12'>
+    <div className='mx-auto max-w-6xl px-5 py-8 lg:py-10'>
       <Breadcrumbs
         items={[
           { label: 'Inicio', to: '/' },
@@ -53,9 +53,11 @@ export function CatalogPage() {
         ]}
       />
 
-      <header className='mt-6 mb-8'>
-        <h1 className='font-display text-display-lg text-text'>{meta.title}</h1>
-        <p className='mt-2 font-sans text-body-sm text-muted'>{meta.description}</p>
+      <header className='mt-6 mb-8 border-b border-border pb-8'>
+        <p className='font-sans text-caption font-semibold uppercase tracking-[0.18em] text-accent'>
+          Catálogo CUMBRE
+        </p>
+        <h1 className='mt-3 max-w-3xl font-display text-display-lg leading-[0.96] text-text'>{meta.title}</h1>
       </header>
 
       <div className='grid gap-8 lg:grid-cols-[240px_1fr]'>

@@ -18,7 +18,7 @@ const METHODS: {
   {
     id: 'card',
     label: 'Tarjeta',
-    description: 'Datos de demostración',
+    description: 'Coordina por WhatsApp',
     Icon: CreditCard,
   },
   {
@@ -58,12 +58,12 @@ export function PaymentForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <h2 className="font-display text-heading-md text-text">Método de pago</h2>
+      <PaymentBrandBadges />
 
       <div className="flex items-start gap-2 rounded-md border border-warning/30 bg-warning/10 px-3 py-2.5">
         <AlertTriangle size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-warning" />
         <p className="font-sans text-body-sm text-text">
-          <strong className="font-semibold">Pago simulado.</strong> No ingreses
-          datos reales. Esta demo no procesa ningún cobro.
+          <strong className="font-semibold">Coordina el pago por WhatsApp.</strong> No ingreses datos financieros en esta página.
         </p>
       </div>
 

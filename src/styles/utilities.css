@@ -96,7 +96,7 @@
     white-space: pre-line;
   }
 
-  .text-display-xl { font-size: var(--text-display-xl); line-height: var(--leading-display); letter-spacing: -0.02em; }
+  .text-display-xl { font-size: clamp(2.9rem, 7vw, 4.75rem); line-height: 0.96; letter-spacing: -0.035em; }
   .text-display-lg { font-size: var(--text-display-lg); line-height: var(--leading-display); letter-spacing: -0.02em; }
   .text-display-md { font-size: var(--text-display-md); line-height: 1.1; letter-spacing: -0.015em; }
   .font-display { font-family: var(--font-display); }
@@ -123,8 +123,9 @@
     opacity: 0.5;
   }
   .hero-ring {
-    background: radial-gradient(circle at 30% 20%, rgba(201,162,75,0.22), transparent 55%),
-      radial-gradient(circle at 78% 68%, rgba(192,86,33,0.16), transparent 58%);
+    background:
+      linear-gradient(135deg, rgba(201,162,75,0.08), transparent 38%),
+      radial-gradient(circle at 82% 72%, rgba(182,74,34,0.10), transparent 32%);
   }
 
   @keyframes marquee-x {
